@@ -27,3 +27,6 @@ Thumbs.db
 /pbcatfmt.txt
 /recur.txt
 /readme.1st
+
+# PowerBuilder solution compiler cache
+/.pb/
