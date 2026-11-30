@@ -28,5 +28,9 @@ Thumbs.db
 /recur.txt
 /readme.1st
 
-# PowerBuilder solution compiler cache
+# PowerBuilder solution generated files
 /.pb/
+/build/
+/_BackupFiles/
+/_UpgradeFiles/
+*.pra
