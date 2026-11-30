@@ -18,7 +18,7 @@ global type w_analysis from w_sheet_ancestor
 int Width=2747
 int Height=1432
 boolean TitleBar=true
-string Title="Expense Analysis"
+string Title="支出分析"
 string Icon="CT_GRAPH.ICO"
 st_from st_from
 st_thru st_thru
@@ -135,14 +135,14 @@ type st_from from u_statictext within w_analysis
 int X=174
 int Y=12
 int Width=283
-string Text="From Date"
+string Text="起始日期"
 end type
 
 type st_thru from u_statictext within w_analysis
 int X=1042
 int Y=12
 int Width=279
-string Text="Thru Date"
+string Text="截止日期"
 end type
 
 type cb_retrieve from u_commandbutton within w_analysis
@@ -150,7 +150,7 @@ int X=1947
 int Y=84
 int Width=343
 int TabOrder=40
-string Text="&Retrieve"
+string Text="查询(&R)"
 end type
 
 on clicked;call super::clicked;long ll_num_rows
@@ -160,9 +160,9 @@ istr_graph_drilldown.start_date = uo_start.return_sel_date()
 istr_graph_drilldown.end_date = uo_end.return_sel_date()
 
 /*  Change the window title to reflect the date range  */
-Parent.title = "Expense Analysis - " + "from " + & 
+Parent.title = "支出分析 " + &
 		String ( istr_graph_drilldown.start_date, "mm/dd/yy" ) + &
-		" to " + &
+		" 至 " + &
 		String ( istr_graph_drilldown.end_date, "mm/dd/yy" ) 
 
 /*  Retrieve the data based on the date range chosen  */

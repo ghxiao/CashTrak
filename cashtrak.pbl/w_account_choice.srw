@@ -18,7 +18,7 @@ int Y=612
 int Width=2080
 int Height=1020
 boolean TitleBar=true
-string Title="Open Accounts"
+string Title="打开账户"
 long BackColor=79416533
 event ct_postopen ( )
 cb_cancel cb_cancel
@@ -91,16 +91,16 @@ FOR ll_i = 1 to ll_rows
 		/*  Add a parent item for the type of account  */
 		CHOOSE CASE ls_accttype
 			CASE "CH"
-				ltvi_item.Label = "Checking"
+				ltvi_item.Label = "支票账户"
 				li_picture = 1
 			CASE "CC"
-				ltvi_item.Label = "Credit Card"
+				ltvi_item.Label = "信用卡"
 				li_picture = 2
 			CASE "LO"
-				ltvi_item.Label = "Loan"
+				ltvi_item.Label = "贷款账户"
 				li_picture = 3
 			CASE "SA"
-				ltvi_item.Label = "Savings"
+				ltvi_item.Label = "储蓄账户"
 				li_picture = 4
 		END CHOOSE
 		
@@ -230,12 +230,14 @@ type cb_cancel from u_cancel within w_account_choice
 int X=1687
 int Y=148
 int TabOrder=10
+string Text="取消"
 end type
 
 type cb_ok from u_ok within w_account_choice
 int X=1687
 int Y=44
 int TabOrder=20
+string Text="确定"
 end type
 
 event clicked;long ll_item, ll_child

@@ -16,7 +16,7 @@ int Y=1
 int Width=1093
 int Height=825
 boolean TitleBar=true
-string Title="CashTrak Account Manager"
+string Title="CashTrak 账户管理"
 string MenuName="m_frame_menu"
 boolean ControlMenu=true
 boolean MinBox=true
@@ -83,7 +83,7 @@ m_frame_menu lm_curr_menu
 
 SetPointer ( HourGlass! ) 
 
-this.SetMicroHelp ( "Checking for Activity Due ... " ) 
+this.SetMicroHelp ( "正在检查到期事项…" )
 
 /*  Create the datastores to hold the recurring activity
     and retrieve the data  */
@@ -238,7 +238,7 @@ lm_curr_menu = this.menuid
 
 /*  Did any payments show up as due ?  */
 If iud_checks_due.RowCount () > 0 Then
-	this.SetMicroHelp ( "You have new activity now due." ) 
+	this.SetMicroHelp ( "有新的到期事项。" )
 	If MessageBox ( "Recurring Payments", &
 		"You have activity that is now due. You may review the activity now~r" + &
 		"or you may select Activity Due from the menu at any time to review later.~r" + &
@@ -252,7 +252,7 @@ If iud_checks_due.RowCount () > 0 Then
 Else
 	/*  Disable the menu option  */
 	lm_curr_menu.m_posting.m_activitydue.enabled = FALSE
-	this.SetMicroHelp ( "Ready" ) 
+	this.SetMicroHelp ( "就绪" )
 End If 
 end subroutine
 
@@ -274,7 +274,7 @@ destroy(this.mdirbb_1)
 end on
 
 event open;/*  Change the frame title to display the owner's name  */
-this.Title = "CashTRACK - Financial Manager for " + &
+this.Title = "CashTrak 财务管理 - " + &
 		gstr_name_address.first_name 	+ " " + &
 		gstr_name_address.middle_i 	+ " " + &
 		gstr_name_address.last_name

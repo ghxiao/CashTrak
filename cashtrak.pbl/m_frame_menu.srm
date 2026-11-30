@@ -305,8 +305,8 @@ m_exit m_exit
 end type
 
 on m_file.create
-this.Text="&Accounts"
-this.Microhelp="Account Statements"
+this.Text="账户(&A)"
+this.Microhelp="账户账单"
 this.m_open=create m_open
 this.m_dash1=create m_dash1
 this.m_print=create m_print
@@ -343,10 +343,10 @@ type m_open from menu within m_file
 end type
 
 on m_open.create
-this.Text="&Open...~tCtrl+O"
-this.Microhelp="Open Account Statement(s)"
+this.Text="打开账户…(&O)~tCtrl+O"
+this.Microhelp="打开账户账单"
 this.ToolBarItemName="Custom050!"
-this.ToolBarItemText="Open,Open Account"
+this.ToolBarItemText="打开,打开账户"
 this.ToolBarItemOrder=1
 this.Shortcut=335
 end on
@@ -366,10 +366,10 @@ type m_print from menu within m_file
 end type
 
 on m_print.create
-this.Text="&Print~tCtrl+Shift+F1"
-this.Microhelp="Print the Active Window"
+this.Text="打印(&P)~tCtrl+Shift+F1"
+this.Microhelp="打印当前窗口"
 this.ToolBarItemName="Print!"
-this.ToolBarItemText="Print,Print Current Statement"
+this.ToolBarItemText="打印,打印当前账单"
 this.ToolBarItemBarIndex=2
 this.Enabled=false
 this.Shortcut=1392
@@ -392,8 +392,8 @@ type m_printpreview from menu within m_file
 end type
 
 on m_printpreview.create
-this.Text="Print Pre&view"
-this.Microhelp="Preview the Print"
+this.Text="打印预览(&v)"
+this.Microhelp="预览打印效果"
 this.Enabled=false
 end on
 
@@ -424,8 +424,8 @@ type m_printzoom from menu within m_file
 end type
 
 on m_printzoom.create
-this.Text="Print &Zoom..."
-this.Microhelp="Zoom Print"
+this.Text="打印缩放…(&Z)"
+this.Microhelp="调整打印缩放比例"
 this.Enabled=false
 end on
 
@@ -444,8 +444,8 @@ type m_printsetup from menu within m_file
 end type
 
 on m_printsetup.create
-this.Text="P&rint Setup..."
-this.Microhelp="Printer Setup Options"
+this.Text="打印设置…(&r)"
+this.Microhelp="设置打印机"
 end on
 
 event clicked;/*  Call the Print Setup dialog  */
@@ -465,8 +465,8 @@ type m_close from menu within m_file
 end type
 
 on m_close.create
-this.Text="Close~tCtrl+F4"
-this.Microhelp="Close the Active Window"
+this.Text="关闭~tCtrl+F4"
+this.Microhelp="关闭当前窗口"
 this.Enabled=false
 this.Shortcut=371
 end on
@@ -479,8 +479,8 @@ type m_exit from menu within m_file
 end type
 
 on m_exit.create
-this.Text="&Exit~tAlt+F4"
-this.Microhelp="Exit CashTRACK"
+this.Text="退出(&E)~tAlt+F4"
+this.Microhelp="退出 CashTrak"
 this.Shortcut=627
 end on
 
@@ -499,9 +499,9 @@ m_splitpayment m_splitpayment
 end type
 
 on m_posting.create
-this.Text="&Posting"
-this.Microhelp="Post Activities"
-this.ToolBarItemText="Post,Post Activities"
+this.Text="记账(&P)"
+this.Microhelp="录入交易"
+this.ToolBarItemText="记账,录入交易"
 this.m_checks=create m_checks
 this.m_deposits=create m_deposits
 this.m_withdrawals=create m_withdrawals
@@ -532,10 +532,10 @@ type m_checks from menu within m_posting
 end type
 
 on m_checks.create
-this.Text="&Checks"
-this.Microhelp="Post a new check"
+this.Text="开支票(&C)"
+this.Microhelp="录入新支票"
 this.ToolBarItemName="Custom038!"
-this.ToolBarItemText="Check,Post a new Check"
+this.ToolBarItemText="支票,录入新支票"
 this.ToolBarItemOrder=5
 this.ToolBarItemSpace=2
 end on
@@ -553,7 +553,7 @@ End If
 
 /*  Open an instance of the Check Detail for insert
     and attach it to the current account  */
-lstr_check_info.option			= "Post a New Check"
+lstr_check_info.option			= "录入支票"
 lstr_check_info.post_type		= "C"
 lstr_check_info.acct_code		= mf_find_statement ( )
 
@@ -568,10 +568,10 @@ type m_deposits from menu within m_posting
 end type
 
 on m_deposits.create
-this.Text="&Deposits"
-this.Microhelp="Post a new deposit"
+this.Text="存款(&D)"
+this.Microhelp="录入新存款"
 this.ToolBarItemName="Custom048!"
-this.ToolBarItemText="Deposit,Post a new Deposit"
+this.ToolBarItemText="存款,录入新存款"
 this.ToolBarItemOrder=6
 end on
 
@@ -588,7 +588,7 @@ End If
 
 /*  Open an instance of the Deposit Detail for insert
     and attach it to the current account  */
-lstr_check_info.option 			= "Post a New Deposit"
+lstr_check_info.option 			= "录入存款"
 lstr_check_info.post_type		= "D"
 lstr_check_info.acct_code		= mf_find_statement ( )
 
@@ -603,10 +603,10 @@ type m_withdrawals from menu within m_posting
 end type
 
 on m_withdrawals.create
-this.Text="&Withdrawals"
-this.Microhelp="Post a new withdrawal"
+this.Text="取款(&W)"
+this.Microhelp="录入新取款"
 this.ToolBarItemName="Custom054!"
-this.ToolBarItemText="Withdraw,Post a new WithDrawal"
+this.ToolBarItemText="取款,录入新取款"
 this.ToolBarItemOrder=7
 end on
 
@@ -623,7 +623,7 @@ End If
 
 /*  Open an instance of the Withdrawal Detail for insert
     and attach it to the current account  */
-lstr_check_info.option 			= "Post a New Withdrawal"
+lstr_check_info.option 			= "录入取款"
 lstr_check_info.post_type 		= "W"
 lstr_check_info.acct_code 		= mf_find_statement ( )
 
@@ -638,10 +638,10 @@ type m_payment from menu within m_posting
 end type
 
 on m_payment.create
-this.Text="&Payment"
-this.Microhelp="Post a new payment"
+this.Text="付款(&P)"
+this.Microhelp="录入新付款"
 this.ToolBarItemName="Custom023!"
-this.ToolBarItemText="Payment,Post a new Payment"
+this.ToolBarItemText="付款,录入新付款"
 this.ToolBarItemOrder=8
 end on
 
@@ -658,7 +658,7 @@ End If
 
 /*  Open an instance of the Payment Detail for insert
     and attach it to the current account  */
-lstr_check_info.option 			= "Post a New Payment"
+lstr_check_info.option 			= "录入付款"
 lstr_check_info.post_type 		= "P"
 lstr_check_info.acct_code 		= mf_find_statement ( )
 
@@ -680,10 +680,10 @@ type m_activitydue from menu within m_posting
 end type
 
 on m_activitydue.create
-this.Text="Review &Activity Due"
-this.Microhelp="Review / Pay Activity Items Due"
+this.Text="查看到期事项(&A)"
+this.Microhelp="查看并处理到期付款"
 this.ToolBarItemName="Custom002!"
-this.ToolBarItemText="Due,Payments Due"
+this.ToolBarItemText="到期,查看到期付款"
 this.ToolBarItemOrder=9
 this.Enabled=false
 end on
@@ -696,10 +696,10 @@ type m_splitpayment from menu within m_posting
 end type
 
 on m_splitpayment.create
-this.Text="&Split Payment"
-this.Microhelp="Split the current activity with another account"
+this.Text="拆分付款(&S)"
+this.Microhelp="将当前交易拆分到另一账户"
 this.ToolBarItemName="Custom079!"
-this.ToolBarItemText="Split,Split Payment"
+this.ToolBarItemText="拆分,拆分付款"
 this.ToolBarItemOrder=10
 this.Enabled=false
 end on
@@ -733,10 +733,10 @@ m_init m_init
 end type
 
 on m_maint.create
-this.Text="&Codes"
-this.Microhelp="Maintain System Codes"
+this.Text="基础资料(&C)"
+this.Microhelp="维护基础资料"
 this.ToolBarItemName="Custom088!"
-this.ToolBarItemText="Codes,System Codes"
+this.ToolBarItemText="基础资料,维护基础资料"
 this.ToolBarItemOrder=11
 this.Columns=4
 this.ToolBarItemSpace=2
@@ -773,10 +773,10 @@ type m_accounts from menu within m_maint
 end type
 
 on m_accounts.create
-this.Text="&Account Definitions"
-this.Microhelp="Maintain account definitions"
+this.Text="账户设置(&A)"
+this.Microhelp="维护账户设置"
 this.ToolBarItemName="Custom094!"
-this.ToolBarItemText="Accts,Define Accounts"
+this.ToolBarItemText="账户,设置账户"
 this.ToolBarItemOrder=1
 end on
 
@@ -790,10 +790,10 @@ type m_expensecategory1 from menu within m_maint
 end type
 
 on m_expensecategory1.create
-this.Text="Expense Category &1 (Major)"
-this.Microhelp="Maintain major expenses categories"
+this.Text="一级支出类别(&1)"
+this.Microhelp="维护一级支出类别"
 this.ToolBarItemName="Custom030!"
-this.ToolBarItemText="Cat 1,Define Major Exp. Cat."
+this.ToolBarItemText="一级类别,设置一级支出类别"
 this.ToolBarItemOrder=1
 end on
 
@@ -809,10 +809,10 @@ type m_expensecategory2 from menu within m_maint
 end type
 
 on m_expensecategory2.create
-this.Text="Expense Category &2 (Minor)"
-this.Microhelp="Maintain minor expense categories"
+this.Text="二级支出类别(&2)"
+this.Microhelp="维护二级支出类别"
 this.ToolBarItemName="Custom031!"
-this.ToolBarItemText="Cat 2,Define Minor Exp. Cat."
+this.ToolBarItemText="二级类别,设置二级支出类别"
 this.ToolBarItemOrder=3
 end on
 
@@ -828,10 +828,10 @@ type m_payees from menu within m_maint
 end type
 
 on m_payees.create
-this.Text="&Payee Names"
-this.Microhelp="Maintain common payee names"
+this.Text="收款人(&P)"
+this.Microhelp="维护常用收款人"
 this.ToolBarItemName="Custom076!"
-this.ToolBarItemText="Payees,Define Payee Names"
+this.ToolBarItemText="收款人,设置收款人"
 this.ToolBarItemOrder=4
 end on
 
@@ -854,10 +854,10 @@ type m_budgets from menu within m_maint
 end type
 
 on m_budgets.create
-this.Text="&Budget Maintenance"
-this.Microhelp="Maintain budget data"
+this.Text="预算维护(&B)"
+this.Microhelp="维护预算数据"
 this.ToolBarItemName="Custom059!"
-this.ToolBarItemText="Budget,Budget Maintenance"
+this.ToolBarItemText="预算,维护预算"
 this.ToolBarItemOrder=5
 end on
 
@@ -869,10 +869,10 @@ type m_recurringactivity from menu within m_maint
 end type
 
 on m_recurringactivity.create
-this.Text="&Recurring Activity"
-this.Microhelp="Setup recurring payments record"
+this.Text="定期事项(&R)"
+this.Microhelp="设置定期付款"
 this.ToolBarItemName="Continue!"
-this.ToolBarItemText="Recurring,Define Recurring Activity"
+this.ToolBarItemText="定期事项,设置定期事项"
 this.ToolBarItemOrder=6
 end on
 
@@ -884,10 +884,10 @@ type m_init from menu within m_maint
 end type
 
 on m_init.create
-this.Text="&Initialization Info"
-this.Microhelp="Customizations:  Change database, Name & Address, Color preferences"
+this.Text="应用设置(&I)"
+this.Microhelp="设置数据库连接、姓名地址及界面颜色"
 this.ToolBarItemName="SelectObject!"
-this.ToolBarItemText="Init,Initialization Information"
+this.ToolBarItemText="设置,打开应用设置"
 this.ToolBarItemOrder=7
 end on
 
@@ -905,8 +905,8 @@ m_cashadvantage m_cashadvantage
 end type
 
 on m_information.create
-this.Text="&Reports"
-this.Microhelp="Run reports"
+this.Text="报表(&R)"
+this.Microhelp="查看报表"
 this.m_dataformat=create m_dataformat
 this.m_graphformat=create m_graphformat
 this.m_bymonth=create m_bymonth
@@ -934,10 +934,10 @@ type m_dataformat from menu within m_information
 end type
 
 on m_dataformat.create
-this.Text="&Data Analysis"
-this.Microhelp="Analyze expenses, display as data"
+this.Text="支出明细分析(&D)"
+this.Microhelp="以明细形式分析支出"
 this.ToolBarItemName="EditDataTabular!"
-this.ToolBarItemText="Data,Run Data Analysis"
+this.ToolBarItemText="明细,查看支出明细"
 this.ToolBarItemOrder=7
 this.ToolBarItemBarIndex=2
 this.ToolBarItemSpace=2
@@ -955,10 +955,10 @@ type m_graphformat from menu within m_information
 end type
 
 on m_graphformat.create
-this.Text="&Graph Analysis"
-this.Microhelp="Analyze expenses, display as graph"
+this.Text="支出图表分析(&G)"
+this.Microhelp="以图表形式分析支出"
 this.ToolBarItemName="Graph!"
-this.ToolBarItemText="Pie Chart,Run Pie Chart Analysis"
+this.ToolBarItemText="饼图,查看支出饼图"
 this.ToolBarItemOrder=8
 this.ToolBarItemBarIndex=2
 end on
@@ -975,10 +975,10 @@ type m_bymonth from menu within m_information
 end type
 
 on m_bymonth.create
-this.Text="&Expenses by Month"
-this.Microhelp="Display expenses for year with month-by-month breakdown"
+this.Text="月度支出(&E)"
+this.Microhelp="按月查看全年支出"
 this.ToolBarItemName="ComputeToday5!"
-this.ToolBarItemText="by Month,Display Expenses by Month"
+this.ToolBarItemText="月度支出,按月查看支出"
 this.ToolBarItemOrder=9
 this.ToolBarItemBarIndex=2
 end on
@@ -994,10 +994,10 @@ type m_budgetvsexpense from menu within m_information
 end type
 
 on m_budgetvsexpense.create
-this.Text="&Budget vs. Expense"
-this.Microhelp="Display expenses vs. budget for year with month-by-month breakdown"
+this.Text="预算与支出对比(&B)"
+this.Microhelp="按月比较全年预算和实际支出"
 this.ToolBarItemName="Custom065!"
-this.ToolBarItemText="Budget,Expense vs. Budget"
+this.ToolBarItemText="预算对比,比较预算和支出"
 this.ToolBarItemOrder=10
 this.ToolBarItemBarIndex=2
 end on
@@ -1013,8 +1013,8 @@ type m_taxdeduct from menu within m_information
 end type
 
 on m_taxdeduct.create
-this.Text="&Tax Deductions"
-this.Microhelp="Display Tax Deductible Expenses"
+this.Text="可抵税支出(&T)"
+this.Microhelp="查看可抵税支出"
 this.ToolBarItemOrder=11
 this.ToolBarItemBarIndex=2
 end on
@@ -1027,10 +1027,10 @@ type m_cashadvantage from menu within m_information
 end type
 
 on m_cashadvantage.create
-this.Text="&Financial Statement"
-this.Microhelp="View a Personal Financial Statement"
+this.Text="个人财务报表(&F)"
+this.Microhelp="查看个人财务报表"
 this.ToolBarItemName="Custom090!"
-this.ToolBarItemText="Financial,Personal Finance Statement"
+this.ToolBarItemText="财务报表,查看个人财务报表"
 this.ToolBarItemOrder=12
 this.ToolBarItemBarIndex=2
 end on
@@ -1045,8 +1045,8 @@ m_purgetohistory m_purgetohistory
 end type
 
 on m_history.create
-this.Text="&History"
-this.Microhelp="Items purged to history"
+this.Text="历史记录(&H)"
+this.Microhelp="已归档的交易"
 this.m_displayhistory1=create m_displayhistory1
 this.m_purgetohistory=create m_purgetohistory
 this.Item[]={this.m_displayhistory1, &
@@ -1062,8 +1062,8 @@ type m_displayhistory1 from menu within m_history
 end type
 
 on m_displayhistory1.create
-this.Text="&Show History"
-this.Microhelp="Display items purged to history"
+this.Text="查看历史记录(&S)"
+this.Microhelp="查看已归档的交易"
 end on
 
 event clicked;/*  Open the History Sheet  */
@@ -1074,10 +1074,10 @@ type m_purgetohistory from menu within m_history
 end type
 
 on m_purgetohistory.create
-this.Text="&Purge to History"
-this.Microhelp="Purge items to history"
+this.Text="归档到历史记录(&P)"
+this.Microhelp="将交易归档到历史记录"
 this.ToolBarItemName="DataPipeline!"
-this.ToolBarItemText="Purge,Purge to History"
+this.ToolBarItemText="归档,将交易归档到历史记录"
 this.ToolBarItemOrder=14
 this.ToolBarItemSpace=2
 end on
@@ -1100,7 +1100,7 @@ m_filter m_filter
 end type
 
 on m_maintain.create
-this.Text="&Edit"
+this.Text="编辑(&E)"
 this.ToolBarItemBarIndex=2
 this.m_add=create m_add
 this.m_delete=create m_delete
@@ -1132,10 +1132,10 @@ type m_add from menu within m_maintain
 end type
 
 on m_add.create
-this.Text="&Add"
-this.Microhelp="Insert a new item"
+this.Text="新增(&A)"
+this.Microhelp="新增一条记录"
 this.ToolBarItemName="Insert5!"
-this.ToolBarItemText="Insert,Insert new Row"
+this.ToolBarItemText="新增,新增一条记录"
 this.ToolBarItemOrder=1
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1154,10 +1154,10 @@ type m_delete from menu within m_maintain
 end type
 
 on m_delete.create
-this.Text="&Delete"
-this.Microhelp="Delete the current item"
+this.Text="删除(&D)"
+this.Microhelp="删除当前记录"
 this.ToolBarItemName="DeleteRow!"
-this.ToolBarItemText="Delete,Delete Current Row"
+this.ToolBarItemText="删除,删除当前记录"
 this.ToolBarItemOrder=2
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1176,10 +1176,10 @@ type m_update from menu within m_maintain
 end type
 
 on m_update.create
-this.Text="&Update"
-this.Microhelp="Update the database"
+this.Text="保存(&U)"
+this.Microhelp="将改动保存到数据库"
 this.ToolBarItemName="Update5!"
-this.ToolBarItemText="Update,Update Database"
+this.ToolBarItemText="保存,将改动保存到数据库"
 this.ToolBarItemOrder=3
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1198,10 +1198,10 @@ type m_undelete from menu within m_maintain
 end type
 
 on m_undelete.create
-this.Text="U&ndelete"
-this.Microhelp="Restore deleted rows"
+this.Text="恢复删除(&n)"
+this.Microhelp="恢复尚未保存的删除"
 this.ToolBarItemName="Undo!"
-this.ToolBarItemText="Un-Del,Undelete Rows"
+this.ToolBarItemText="恢复,恢复尚未保存的删除"
 this.ToolBarItemOrder=4
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1227,10 +1227,10 @@ type m_sort from menu within m_maintain
 end type
 
 on m_sort.create
-this.Text="&Sort"
-this.Microhelp="Sort the data"
+this.Text="排序(&S)"
+this.Microhelp="对记录排序"
 this.ToolBarItemName="Sort!"
-this.ToolBarItemText="Sort,Sort the Rows"
+this.ToolBarItemText="排序,对记录排序"
 this.ToolBarItemOrder=5
 this.ToolBarItemBarIndex=2
 this.ToolBarItemSpace=2
@@ -1250,10 +1250,10 @@ type m_filter from menu within m_maintain
 end type
 
 on m_filter.create
-this.Text="&Filter"
-this.Microhelp="Filter the data"
+this.Text="筛选(&F)"
+this.Microhelp="按条件筛选记录"
 this.ToolBarItemName="Where!"
-this.ToolBarItemText="Filter, Filter Rows"
+this.ToolBarItemText="筛选,筛选记录"
 this.ToolBarItemOrder=6
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1276,7 +1276,7 @@ m_copytoclipboard m_copytoclipboard
 end type
 
 on m_tools.create
-this.Text="&Tools"
+this.Text="工具(&T)"
 this.m_calculator=create m_calculator
 this.m_notepad=create m_notepad
 this.m_dash7=create m_dash7
@@ -1298,10 +1298,10 @@ type m_calculator from menu within m_tools
 end type
 
 on m_calculator.create
-this.Text="Cal&culator"
-this.Microhelp="Run Calculator program"
+this.Text="计算器(&c)"
+this.Microhelp="打开系统计算器"
 this.ToolBarItemName="Compute!"
-this.ToolBarItemText="Calc,Run Calculator"
+this.ToolBarItemText="计算器,打开计算器"
 this.ToolBarItemOrder=13
 this.ToolBarItemBarIndex=2
 this.ToolBarItemSpace=2
@@ -1320,10 +1320,10 @@ type m_notepad from menu within m_tools
 end type
 
 on m_notepad.create
-this.Text="&Notepad"
-this.Microhelp="Run Notepad program"
+this.Text="记事本(&N)"
+this.Microhelp="打开系统记事本"
 this.ToolBarItemName="Custom070!"
-this.ToolBarItemText="Notes,Run Notepad"
+this.ToolBarItemText="记事本,打开记事本"
 this.ToolBarItemOrder=14
 this.ToolBarItemBarIndex=2
 end on
@@ -1348,10 +1348,10 @@ type m_copytoclipboard from menu within m_tools
 end type
 
 on m_copytoclipboard.create
-this.Text="Copy to Clip&board"
-this.Microhelp="Copy selected cells to the clipboard"
+this.Text="复制到剪贴板(&b)"
+this.Microhelp="将选中的单元格复制到剪贴板"
 this.ToolBarItemName="Copy!"
-this.ToolBarItemText="Copy,Copy to Clipboard"
+this.ToolBarItemText="复制,复制到剪贴板"
 this.ToolBarItemOrder=15
 this.ToolBarItemBarIndex=2
 this.Enabled=false
@@ -1377,8 +1377,8 @@ m_toolbar m_toolbar
 end type
 
 on m_window.create
-this.Text="&Window"
-this.Microhelp="Arrange Windows"
+this.Text="窗口(&W)"
+this.Microhelp="排列窗口"
 this.m_cascade=create m_cascade
 this.m_tile=create m_tile
 this.m_layer=create m_layer
@@ -1406,8 +1406,8 @@ type m_cascade from menu within m_window
 end type
 
 on m_cascade.create
-this.Text="&Cascade"
-this.Microhelp="Arrange All as Cascaded"
+this.Text="层叠(&C)"
+this.Microhelp="层叠排列所有窗口"
 end on
 
 event clicked;/*  Arrange all sheets as Cascaded  */
@@ -1418,8 +1418,8 @@ type m_tile from menu within m_window
 end type
 
 on m_tile.create
-this.Text="&Tile"
-this.Microhelp="Arrange All as Tiled"
+this.Text="平铺(&T)"
+this.Microhelp="平铺所有窗口"
 end on
 
 event clicked;/*  Arrange all sheets as Tiled  */
@@ -1430,8 +1430,8 @@ type m_layer from menu within m_window
 end type
 
 on m_layer.create
-this.Text="&Layer"
-this.Microhelp="Arrange All as Layered"
+this.Text="重叠(&L)"
+this.Microhelp="重叠排列所有窗口"
 end on
 
 event clicked;/*  Arrange all sheets as Layered  */
@@ -1442,7 +1442,7 @@ type m_arrangeicons from menu within m_window
 end type
 
 on m_arrangeicons.create
-this.Text="&Arrange Icons"
+this.Text="排列图标(&A)"
 end on
 
 event clicked;/*  Arrange all minimized sheet icons  */
@@ -1460,8 +1460,8 @@ type m_toolbar from menu within m_window
 end type
 
 on m_toolbar.create
-this.Text="Toolbar"
-this.Microhelp="Toggle toolbar display"
+this.Text="工具栏"
+this.Microhelp="显示或隐藏工具栏"
 end on
 
 event clicked;/*  Toggle the toolbar display on and off  */
@@ -1481,8 +1481,8 @@ m_about m_about
 end type
 
 on m_help.create
-this.Text="&Help"
-this.Microhelp="Display Help for the Application"
+this.Text="帮助(&H)"
+this.Microhelp="显示应用帮助"
 this.m_helpindex=create m_helpindex
 this.m_searchhelp=create m_searchhelp
 this.m_about=create m_about
@@ -1501,8 +1501,8 @@ type m_helpindex from menu within m_help
 end type
 
 on m_helpindex.create
-this.Text="Help &Index"
-this.Microhelp="Display Program Help"
+this.Text="帮助索引(&I)"
+this.Microhelp="查看应用帮助"
 end on
 
 event clicked;/*  Display program help using Index  */
@@ -1513,8 +1513,8 @@ type m_searchhelp from menu within m_help
 end type
 
 on m_searchhelp.create
-this.Text="&Search for Help on..."
-this.Microhelp="Search for help topic"
+this.Text="搜索帮助…(&S)"
+this.Microhelp="搜索帮助主题"
 end on
 
 event clicked;/*  Display program help using a Topic  */
@@ -1525,8 +1525,8 @@ type m_about from menu within m_help
 end type
 
 on m_about.create
-this.Text="&About..."
-this.Microhelp="About this application"
+this.Text="关于…(&A)"
+this.Microhelp="查看应用信息"
 end on
 
 event clicked;/*  Open the About the Application Window  */
