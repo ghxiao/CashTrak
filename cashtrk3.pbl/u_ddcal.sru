@@ -371,12 +371,12 @@ end type
 event clicked;string ls_day, ls_modify, ls_return
 string ls_clicked_col
 
-If dwo.Name = "datawindow" Then Return 
+If row <> 1 Or dwo.Type <> "column" Then Return
 
 ls_clicked_col = dwo.Name
 
 ls_day = dw_cal.GetItemString ( 1, ls_clicked_col )
-If ls_day = "" Then Return
+If IsNull ( ls_day ) Or ls_day = "" Then Return
 
 ii_nDay = Integer ( ls_day )
 
