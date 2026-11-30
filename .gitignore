@@ -1,0 +1,29 @@
+# Local connection and launch settings
+/cashtrak.ini
+/cashtrak.bat
+/pbodb60.ini
+/test.sql
+*.usr.opt
+
+# Build output and local data
+*.exe
+*.dll
+*.pbd
+*.log
+*.db
+*.GID
+Thumbs.db
+
+# Original SQL Anywhere and other legacy examples
+/ctinf.sql
+/ctor7.sql
+/ctsyb.sql
+/ctsyc.sql
+/budget.txt
+/codes.txt
+/detail.txt
+/history.txt
+/pbcatedt.txt
+/pbcatfmt.txt
+/recur.txt
+/readme.1st
