@@ -24,6 +24,7 @@ boolean MaxBox=true
 boolean Resizable=true
 WindowState WindowState=maximized!
 WindowType WindowType=mdihelp!
+boolean displaymenuasribbonbar = true
 event ct_testopen ( )
 event ct_resetmenu ( )
 mdi_1 mdi_1
