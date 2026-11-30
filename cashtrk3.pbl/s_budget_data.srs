@@ -1,0 +1,10 @@
+﻿//objectcomments A structure to hold budget data
+global type s_budget_data from structure
+	decimal {2}	year_amt
+	decimal {2}	mo_amt
+	string		cat1
+	string		cat2
+	integer		year
+	integer		month
+end type
+

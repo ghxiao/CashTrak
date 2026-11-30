@@ -1,0 +1,46 @@
+﻿//objectcomments A function to change the sign of the transaction amount depending on the type of transaction
+global type f_change_sign from function_object
+end type
+
+forward prototypes
+global function s_check_info f_change_sign (decimal ac_trans_amount, string as_acct_code, string as_post_type)
+end prototypes
+
+global function s_check_info f_change_sign (decimal ac_trans_amount, string as_acct_code, string as_post_type);s_check_info lstr_check_info 
+boolean lb_is_neg
+
+/*  CreditCards and Loans - Change Payments to negative amount  */
+If Left ( as_acct_code, 2 ) = "CC" &
+Or Left ( as_acct_code, 3 ) = "LOA" Then 
+	If as_post_type = "P" Then 
+		lb_is_neg = TRUE
+	End If
+
+/*  Checks, Withdrawal & Payments, Change to negative amount  */
+ElseIf as_post_type = "C" &
+Or as_post_type = "W" &
+Or as_post_type = "P" Then 
+	lb_is_neg = TRUE
+
+End If 
+
+lstr_check_info.post_amt = ac_trans_amount
+
+/*  Set value to negative  */
+If lb_is_neg = TRUE Then 
+	If ac_trans_amount > 0 Then 
+		lstr_check_info.post_amt = ac_trans_amount * -1
+	End If 
+End If
+
+/*  Set the 'Exp_Amount' column used for analysis  */
+If  Left ( as_acct_code, 2 ) = "CC" &
+And (as_post_type = "C" or as_post_type = "W") Then
+	lstr_check_info.exp_amt = lstr_check_info.post_amt
+Else
+	lstr_check_info.exp_amt = lstr_check_info.post_amt * -1
+End If
+
+Return lstr_check_info
+end function
+

@@ -1,0 +1,65 @@
+﻿//objectcomments A function to process reads / writes to the application ini file
+global type f_process_ini from function_object
+end type
+
+forward prototypes
+global function boolean f_process_ini ()
+end prototypes
+
+global function boolean f_process_ini ();s_sqlca_info lstr_sqlca_info
+
+/*  Application has been run before, should be able to find INI file  */
+If gi_first_time = 0 Then
+	If Not FileExists ( gs_inifile ) Then 
+		MessageBox ( "CashTrak Error", "Terminating program.  Cannot locate '" + gs_inifile + "'.  Make sure it can be~n" + & 
+						 "found in your path or in the same directory as the executable.", StopSign! ) 
+		Return FALSE
+	End If
+End If 
+
+/*  Set the global structure with the values from
+	 the application INI file  */
+gstr_name_address.first_name	= ProfileString (gs_inifile, "address", "FirstName",	"John") 
+gstr_name_address.middle_i		= ProfileString (gs_inifile, "address", "MiddleI",	"Q")
+gstr_name_address.last_name	= ProfileString (gs_inifile, "address", "LastName",	"Public")
+gstr_name_address.street		= ProfileString (gs_inifile, "address", "Street",		"1234 Any Place")
+gstr_name_address.city			= ProfileString (gs_inifile, "address", "City",		"AnyTown")
+gstr_name_address.state			= ProfileString (gs_inifile, "address", "State",		"MA")
+gstr_name_address.zip			= ProfileString (gs_inifile, "address", "Zip",			"00000")
+
+gstr_name_address.check_background		= Long (ProfileString (gs_inifile, "Colors", "Checks", "16777175") )
+gstr_name_address.deposit_background	= Long (ProfileString (gs_inifile, "Colors", "Deposits", "15921906") )
+gstr_name_address.withdraw_background	= Long (ProfileString (gs_inifile, "Colors", "Withdraws", "15269887") )
+gstr_name_address.payment_background	= Long (ProfileString (gs_inifile, "Colors", "Payments", "15925234") )
+
+/*  Set the database connection values in SQLCA  */
+SQLCA.DBMS       					= ProfileString (gs_inifile, "Database","DBMS",             "ODBC")
+SQLCA.Database   					= ProfileString (gs_inifile, "Database","DataBase",         " ")
+SQLCA.LogID      					= ProfileString (gs_inifile, "Database","LogID",            " ")
+SQLCA.LogPass						= ProfileString (gs_inifile, "Database","LogPassword",      " ")
+SQLCA.ServerName 					= ProfileString (gs_inifile, "Database","ServerName",       " ")
+SQLCA.UserID     					= ProfileString (gs_inifile, "Database","UserID",           " ")
+SQLCA.DBPass  					   = ProfileString (gs_inifile, "Database","DatabasePassword", " ")
+SQLCA.DbParm     					= ProfileString (gs_inifile, "Database","DbParm",           "ConnectString='DSN=Cashtrak;uid=dba;pwd=sql")
+If Lower(ProfileString (gs_inifile, "Database","AutoCommit", " ")) = "true" Then 
+	SQLCA.AutoCommit = TRUE
+Else	
+	SQLCA.AutoCommit = FALSE
+End If
+
+/*  Save structure as an attribute of the Name & Address structure  */
+lstr_sqlca_info.DBMS 				= SQLCA.DBMS
+lstr_sqlca_info.Database 			= SQLCA.Database   	
+lstr_sqlca_info.LogID 				= SQLCA.LogID 
+lstr_sqlca_info.LogPassword    	= SQLCA.LogPass 
+lstr_sqlca_info.ServerName 		= SQLCA.ServerName 	
+lstr_sqlca_info.UserID  			= SQLCA.UserID     
+lstr_sqlca_info.Databasepassword	= SQLCA.DBPass  	
+lstr_sqlca_info.DbParm   			= SQLCA.DbParm     
+lstr_sqlca_info.AutoCommit  		= SQLCA.AutoCommit
+
+gstr_name_address.db_connect = lstr_sqlca_info
+
+Return TRUE
+end function
+

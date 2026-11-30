@@ -1,0 +1,1535 @@
+﻿//objectcomments CashTrak Frame Menu
+forward
+global type m_frame_menu from menu
+end type
+type m_file from menu within m_frame_menu
+end type
+type m_open from menu within m_file
+end type
+type m_dash1 from menu within m_file
+end type
+type m_print from menu within m_file
+end type
+type m_printpreview from menu within m_file
+end type
+type m_printzoom from menu within m_file
+end type
+type m_printsetup from menu within m_file
+end type
+type m_dash2 from menu within m_file
+end type
+type m_close from menu within m_file
+end type
+type m_exit from menu within m_file
+end type
+type m_file from menu within m_frame_menu
+m_open m_open
+m_dash1 m_dash1
+m_print m_print
+m_printpreview m_printpreview
+m_printzoom m_printzoom
+m_printsetup m_printsetup
+m_dash2 m_dash2
+m_close m_close
+m_exit m_exit
+end type
+type m_posting from menu within m_frame_menu
+end type
+type m_checks from menu within m_posting
+end type
+type m_deposits from menu within m_posting
+end type
+type m_withdrawals from menu within m_posting
+end type
+type m_payment from menu within m_posting
+end type
+type m_dash3 from menu within m_posting
+end type
+type m_activitydue from menu within m_posting
+end type
+type m_splitpayment from menu within m_posting
+end type
+type m_posting from menu within m_frame_menu
+m_checks m_checks
+m_deposits m_deposits
+m_withdrawals m_withdrawals
+m_payment m_payment
+m_dash3 m_dash3
+m_activitydue m_activitydue
+m_splitpayment m_splitpayment
+end type
+type m_maint from menucascade within m_frame_menu
+end type
+type m_accounts from menu within m_maint
+end type
+type m_expensecategory1 from menu within m_maint
+end type
+type m_expensecategory2 from menu within m_maint
+end type
+type m_payees from menu within m_maint
+end type
+type m_dash6 from menu within m_maint
+end type
+type m_budgets from menu within m_maint
+end type
+type m_recurringactivity from menu within m_maint
+end type
+type m_init from menu within m_maint
+end type
+type m_maint from menucascade within m_frame_menu
+m_accounts m_accounts
+m_expensecategory1 m_expensecategory1
+m_expensecategory2 m_expensecategory2
+m_payees m_payees
+m_dash6 m_dash6
+m_budgets m_budgets
+m_recurringactivity m_recurringactivity
+m_init m_init
+end type
+type m_information from menu within m_frame_menu
+end type
+type m_dataformat from menu within m_information
+end type
+type m_graphformat from menu within m_information
+end type
+type m_bymonth from menu within m_information
+end type
+type m_budgetvsexpense from menu within m_information
+end type
+type m_taxdeduct from menu within m_information
+end type
+type m_cashadvantage from menu within m_information
+end type
+type m_information from menu within m_frame_menu
+m_dataformat m_dataformat
+m_graphformat m_graphformat
+m_bymonth m_bymonth
+m_budgetvsexpense m_budgetvsexpense
+m_taxdeduct m_taxdeduct
+m_cashadvantage m_cashadvantage
+end type
+type m_history from menu within m_frame_menu
+end type
+type m_displayhistory1 from menu within m_history
+end type
+type m_purgetohistory from menu within m_history
+end type
+type m_history from menu within m_frame_menu
+m_displayhistory1 m_displayhistory1
+m_purgetohistory m_purgetohistory
+end type
+type m_maintain from menu within m_frame_menu
+end type
+type m_add from menu within m_maintain
+end type
+type m_delete from menu within m_maintain
+end type
+type m_update from menu within m_maintain
+end type
+type m_undelete from menu within m_maintain
+end type
+type m_dash4 from menu within m_maintain
+end type
+type m_sort from menu within m_maintain
+end type
+type m_filter from menu within m_maintain
+end type
+type m_maintain from menu within m_frame_menu
+m_add m_add
+m_delete m_delete
+m_update m_update
+m_undelete m_undelete
+m_dash4 m_dash4
+m_sort m_sort
+m_filter m_filter
+end type
+type m_tools from menu within m_frame_menu
+end type
+type m_calculator from menu within m_tools
+end type
+type m_notepad from menu within m_tools
+end type
+type m_dash7 from menu within m_tools
+end type
+type m_copytoclipboard from menu within m_tools
+end type
+type m_tools from menu within m_frame_menu
+m_calculator m_calculator
+m_notepad m_notepad
+m_dash7 m_dash7
+m_copytoclipboard m_copytoclipboard
+end type
+type m_window from menu within m_frame_menu
+end type
+type m_cascade from menu within m_window
+end type
+type m_tile from menu within m_window
+end type
+type m_layer from menu within m_window
+end type
+type m_arrangeicons from menu within m_window
+end type
+type m_dash5 from menu within m_window
+end type
+type m_toolbar from menu within m_window
+end type
+type m_window from menu within m_frame_menu
+m_cascade m_cascade
+m_tile m_tile
+m_layer m_layer
+m_arrangeicons m_arrangeicons
+m_dash5 m_dash5
+m_toolbar m_toolbar
+end type
+type m_help from menu within m_frame_menu
+end type
+type m_helpindex from menu within m_help
+end type
+type m_searchhelp from menu within m_help
+end type
+type m_about from menu within m_help
+end type
+type m_help from menu within m_frame_menu
+m_helpindex m_helpindex
+m_searchhelp m_searchhelp
+m_about m_about
+end type
+end forward
+
+global type m_frame_menu from menu
+m_file m_file
+m_posting m_posting
+m_maint m_maint
+m_information m_information
+m_history m_history
+m_maintain m_maintain
+m_tools m_tools
+m_window m_window
+m_help m_help
+end type
+global m_frame_menu m_frame_menu
+
+type variables
+w_sheet_ancestor iw_curr_window
+string is_help_topic
+end variables
+
+forward prototypes
+public function boolean mf_search_accts ()
+public function string mf_find_statement ()
+end prototypes
+
+public function boolean mf_search_accts ();/*  This function determines if any
+    accounts have been setup  */
+int li_num_accts
+
+	SELECT count(*)  
+	INTO   :li_num_accts
+	FROM   check_codes
+	WHERE  check_codes.code_category = 'ACCT'   ;
+
+If	li_num_accts < 1 Then
+	Return FALSE
+Else
+	Return TRUE
+End If
+end function
+
+public function string mf_find_statement ();/*  This function determines if the active window is a "statement"
+	 window. Basically, we want to open multiple statement windows,
+	 but not multiples for the same account.  */
+string ls_acct_code
+window lw_active_win
+w_statement lw_statement_win
+
+/*  Get the Active Sheet  */
+lw_active_win = ParentWindow.GetActiveSheet ( ) 
+
+ls_acct_code = ""
+If	IsValid ( lw_active_win ) Then 
+	/*  Determine if the active sheet is from the 'w_statement' class  */
+	If	ClassName ( lw_active_win ) = "w_statement" Then 
+		lw_statement_win = lw_active_win
+		/*  Is a 'statement' window, so get the account it is for  */
+		ls_acct_code = lw_statement_win.istr_check_detail.acct_code
+	End If 
+End If 
+
+Return ls_acct_code
+end function
+
+on m_frame_menu.create
+m_frame_menu=this
+this.m_file=create m_file
+this.m_posting=create m_posting
+this.m_maint=create m_maint
+this.m_information=create m_information
+this.m_history=create m_history
+this.m_maintain=create m_maintain
+this.m_tools=create m_tools
+this.m_window=create m_window
+this.m_help=create m_help
+this.Item[]={this.m_file, &
+this.m_posting, &
+this.m_maint, &
+this.m_information, &
+this.m_history, &
+this.m_maintain, &
+this.m_tools, &
+this.m_window, &
+this.m_help}
+end on
+
+on m_frame_menu.destroy
+destroy(this.m_file)
+destroy(this.m_posting)
+destroy(this.m_maint)
+destroy(this.m_information)
+destroy(this.m_history)
+destroy(this.m_maintain)
+destroy(this.m_tools)
+destroy(this.m_window)
+destroy(this.m_help)
+end on
+
+type m_file from menu within m_frame_menu
+m_open m_open
+m_dash1 m_dash1
+m_print m_print
+m_printpreview m_printpreview
+m_printzoom m_printzoom
+m_printsetup m_printsetup
+m_dash2 m_dash2
+m_close m_close
+m_exit m_exit
+end type
+
+on m_file.create
+this.Text="&Accounts"
+this.Microhelp="Account Statements"
+this.m_open=create m_open
+this.m_dash1=create m_dash1
+this.m_print=create m_print
+this.m_printpreview=create m_printpreview
+this.m_printzoom=create m_printzoom
+this.m_printsetup=create m_printsetup
+this.m_dash2=create m_dash2
+this.m_close=create m_close
+this.m_exit=create m_exit
+this.Item[]={this.m_open, &
+this.m_dash1, &
+this.m_print, &
+this.m_printpreview, &
+this.m_printzoom, &
+this.m_printsetup, &
+this.m_dash2, &
+this.m_close, &
+this.m_exit}
+end on
+
+on m_file.destroy
+destroy(this.m_open)
+destroy(this.m_dash1)
+destroy(this.m_print)
+destroy(this.m_printpreview)
+destroy(this.m_printzoom)
+destroy(this.m_printsetup)
+destroy(this.m_dash2)
+destroy(this.m_close)
+destroy(this.m_exit)
+end on
+
+type m_open from menu within m_file
+end type
+
+on m_open.create
+this.Text="&Open...~tCtrl+O"
+this.Microhelp="Open Account Statement(s)"
+this.ToolBarItemName="Custom050!"
+this.ToolBarItemText="Open,Open Account"
+this.ToolBarItemOrder=1
+this.Shortcut=335
+end on
+
+event clicked;/*  Open a response window to choose accounts  */
+Open ( w_account_choice ) 
+end event
+
+type m_dash1 from menu within m_file
+end type
+
+on m_dash1.create
+this.Text="-"
+end on
+
+type m_print from menu within m_file
+end type
+
+on m_print.create
+this.Text="&Print~tCtrl+Shift+F1"
+this.Microhelp="Print the Active Window"
+this.ToolBarItemName="Print!"
+this.ToolBarItemText="Print,Print Current Statement"
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+this.Shortcut=1392
+end on
+
+event clicked;/*  Get a reference to the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+lw_active_win = ParentWindow.GetActiveSheet ( ) 
+
+If	IsValid ( lw_active_win ) Then
+	/*  Call the print event on the active sheet  */
+	lw_active_win.Dynamic Event ct_print ( ) 
+Else
+	Beep ( 1 ) 
+End If 
+end event
+
+type m_printpreview from menu within m_file
+end type
+
+on m_printpreview.create
+this.Text="Print Pre&view"
+this.Microhelp="Preview the Print"
+this.Enabled=false
+end on
+
+event clicked;m_frame_menu lm_menu
+
+/*  Get a reference to current menu  */
+lm_menu = w_acct_mgr_frame.menuid 
+
+/*  Get a reference to the currently active sheet
+    and hold in an instance variable  */
+iw_curr_window = ParentWindow.GetActiveSheet ( ) 
+
+/*  Toggle the datawindow printpreview mode  */
+If	this.checked = FALSE Then
+	iw_curr_window.dw_print.Object.DataWindow.Print.Preview="Yes"
+	iw_curr_window.dw_print.Show ( ) 
+	lm_menu.m_file.m_printzoom.enabled = TRUE
+	this.checked = TRUE
+Else 
+	iw_curr_window.dw_print.Object.DataWindow.Print.Preview="No"
+	iw_curr_window.dw_print.Hide ( ) 
+	lm_menu.m_file.m_printzoom.enabled = FALSE
+	this.checked = FALSE
+End If
+end event
+
+type m_printzoom from menu within m_file
+end type
+
+on m_printzoom.create
+this.Text="Print &Zoom..."
+this.Microhelp="Zoom Print"
+this.Enabled=false
+end on
+
+event clicked;string ls_select_zoom
+/*  Open the PrintZoom Options dialog  */
+OpenWithParm ( w_print_zoom, iw_curr_window )
+
+/*  Get the PrintZoom results  */
+ls_select_zoom = Message.StringParm 
+
+/*  Zoom the print based on the options chosen  */
+iw_curr_window.dw_print.Object.DataWindow.Print.Preview.Zoom = ls_select_zoom
+end event
+
+type m_printsetup from menu within m_file
+end type
+
+on m_printsetup.create
+this.Text="P&rint Setup..."
+this.Microhelp="Printer Setup Options"
+end on
+
+event clicked;/*  Call the Print Setup dialog  */
+If	PrintSetup ( ) = -1 Then
+	MessageBox ( "Error!", "Print Setup Failed" )
+End If 			
+end event
+
+type m_dash2 from menu within m_file
+end type
+
+on m_dash2.create
+this.Text="-"
+end on
+
+type m_close from menu within m_file
+end type
+
+on m_close.create
+this.Text="Close~tCtrl+F4"
+this.Microhelp="Close the Active Window"
+this.Enabled=false
+this.Shortcut=371
+end on
+
+event clicked;/*  Close the currently active sheet  */
+Close ( ParentWindow.GetActiveSheet ( ) )
+end event
+
+type m_exit from menu within m_file
+end type
+
+on m_exit.create
+this.Text="&Exit~tAlt+F4"
+this.Microhelp="Exit CashTRACK"
+this.Shortcut=627
+end on
+
+event clicked;/*  Exit the application  */
+Close ( w_acct_mgr_frame ) 
+end event
+
+type m_posting from menu within m_frame_menu
+m_checks m_checks
+m_deposits m_deposits
+m_withdrawals m_withdrawals
+m_payment m_payment
+m_dash3 m_dash3
+m_activitydue m_activitydue
+m_splitpayment m_splitpayment
+end type
+
+on m_posting.create
+this.Text="&Posting"
+this.Microhelp="Post Activities"
+this.ToolBarItemText="Post,Post Activities"
+this.m_checks=create m_checks
+this.m_deposits=create m_deposits
+this.m_withdrawals=create m_withdrawals
+this.m_payment=create m_payment
+this.m_dash3=create m_dash3
+this.m_activitydue=create m_activitydue
+this.m_splitpayment=create m_splitpayment
+this.Item[]={this.m_checks, &
+this.m_deposits, &
+this.m_withdrawals, &
+this.m_payment, &
+this.m_dash3, &
+this.m_activitydue, &
+this.m_splitpayment}
+end on
+
+on m_posting.destroy
+destroy(this.m_checks)
+destroy(this.m_deposits)
+destroy(this.m_withdrawals)
+destroy(this.m_payment)
+destroy(this.m_dash3)
+destroy(this.m_activitydue)
+destroy(this.m_splitpayment)
+end on
+
+type m_checks from menu within m_posting
+end type
+
+on m_checks.create
+this.Text="&Checks"
+this.Microhelp="Post a new check"
+this.ToolBarItemName="Custom038!"
+this.ToolBarItemText="Check,Post a new Check"
+this.ToolBarItemOrder=5
+this.ToolBarItemSpace=2
+end on
+
+event clicked;window lw_win_to_open 
+s_check_info lstr_check_info
+
+/*  If no accounts have ever been setup, then you
+    cannot post any activity items.  */
+If	Not mf_search_accts ( ) Then
+	MessageBox ( "Posting Error", "You must set up an account before posting activity", &
+		Information!, Ok! ) 
+	Return 
+End If 
+
+/*  Open an instance of the Check Detail for insert
+    and attach it to the current account  */
+lstr_check_info.option			= "Post a New Check"
+lstr_check_info.post_type		= "C"
+lstr_check_info.acct_code		= mf_find_statement ( )
+
+OpenSheetWithParm ( lw_win_to_open, lstr_check_info, &
+						"w_check_detail",  ParentWindow, 0, Original!)
+
+/*  Call the user event to insert a new row  */
+lw_win_to_open.Dynamic Event ct_insert ( ) 
+end event
+
+type m_deposits from menu within m_posting
+end type
+
+on m_deposits.create
+this.Text="&Deposits"
+this.Microhelp="Post a new deposit"
+this.ToolBarItemName="Custom048!"
+this.ToolBarItemText="Deposit,Post a new Deposit"
+this.ToolBarItemOrder=6
+end on
+
+event clicked;window lw_win_to_open
+s_check_info lstr_check_info
+
+/*  If no accounts have ever been setup, then you
+    cannot post any activity items.  */
+If	Not mf_search_accts ( ) Then
+    MessageBox ( "Posting Error",  "You must set up an account before posting activity", &
+		Information!, Ok! ) 
+    Return 
+End If 
+
+/*  Open an instance of the Deposit Detail for insert
+    and attach it to the current account  */
+lstr_check_info.option 			= "Post a New Deposit"
+lstr_check_info.post_type		= "D"
+lstr_check_info.acct_code		= mf_find_statement ( )
+
+OpenSheetWithParm ( lw_win_to_open, lstr_check_info, &
+		"w_check_detail", ParentWindow, 0, Original!)
+
+/*  Call the user event to insert a new row  */
+lw_win_to_open.Dynamic Event ct_insert ( ) 
+end event
+
+type m_withdrawals from menu within m_posting
+end type
+
+on m_withdrawals.create
+this.Text="&Withdrawals"
+this.Microhelp="Post a new withdrawal"
+this.ToolBarItemName="Custom054!"
+this.ToolBarItemText="Withdraw,Post a new WithDrawal"
+this.ToolBarItemOrder=7
+end on
+
+event clicked;window lw_win_to_open
+s_check_info lstr_check_info
+
+/*  If no accounts have ever been setup, then you
+    cannot post any activity items.  */
+If	mf_search_accts ( ) = FALSE Then
+	MessageBox ( "Posting Error", "You must set up an account before posting activity", &
+		Information!, Ok! ) 
+	Return 
+End If
+
+/*  Open an instance of the Withdrawal Detail for insert
+    and attach it to the current account  */
+lstr_check_info.option 			= "Post a New Withdrawal"
+lstr_check_info.post_type 		= "W"
+lstr_check_info.acct_code 		= mf_find_statement ( )
+
+OpenSheetWithParm ( lw_win_to_open, lstr_check_info, &
+		"w_check_detail", ParentWindow, 0, Original!)
+
+/*  Call the user event to insert a new row  */
+lw_win_to_open.Dynamic Event ct_insert ( ) 
+end event
+
+type m_payment from menu within m_posting
+end type
+
+on m_payment.create
+this.Text="&Payment"
+this.Microhelp="Post a new payment"
+this.ToolBarItemName="Custom023!"
+this.ToolBarItemText="Payment,Post a new Payment"
+this.ToolBarItemOrder=8
+end on
+
+event clicked;window lw_win_to_open
+s_check_info lstr_check_info
+
+/*  If no accounts have ever been setup, then you
+    cannot post any activity items.  */
+If	mf_search_accts ( ) = FALSE Then
+	MessageBox ( "Posting Error",  "You must set up an account before posting activity", &
+		Information!, Ok! ) 
+	Return 
+End If
+
+/*  Open an instance of the Payment Detail for insert
+    and attach it to the current account  */
+lstr_check_info.option 			= "Post a New Payment"
+lstr_check_info.post_type 		= "P"
+lstr_check_info.acct_code 		= mf_find_statement ( )
+
+OpenSheetWithParm ( lw_win_to_open, lstr_check_info, &
+		"w_check_detail", ParentWindow, 0, Original!)
+
+/*  Call the user event to insert a new row  */
+lw_win_to_open.Dynamic Event ct_insert ( ) 
+end event
+
+type m_dash3 from menu within m_posting
+end type
+
+on m_dash3.create
+this.Text="-"
+end on
+
+type m_activitydue from menu within m_posting
+end type
+
+on m_activitydue.create
+this.Text="Review &Activity Due"
+this.Microhelp="Review / Pay Activity Items Due"
+this.ToolBarItemName="Custom002!"
+this.ToolBarItemText="Due,Payments Due"
+this.ToolBarItemOrder=9
+this.Enabled=false
+end on
+
+event clicked;/*  Open the sheet to show activity that is now due  */
+OpenSheet ( w_checks_due, ParentWindow, 0, Original!)
+end event
+
+type m_splitpayment from menu within m_posting
+end type
+
+on m_splitpayment.create
+this.Text="&Split Payment"
+this.Microhelp="Split the current activity with another account"
+this.ToolBarItemName="Custom079!"
+this.ToolBarItemText="Split,Split Payment"
+this.ToolBarItemOrder=10
+this.Enabled=false
+end on
+
+event clicked;window lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = w_acct_mgr_frame.GetActiveSheet ( ) 
+
+/*  If the active sheet is from the "w_check_detail" class
+    then, split payments are allowed  */
+If lw_active_win.ClassName ( ) = "w_check_detail" Then
+
+	/*  Call the user event to split the payment  */
+	lw_active_win.Dynamic Event ct_split_payment ( ) 
+
+Else
+	Beep ( 1 ) 
+End If
+end event
+
+type m_maint from menucascade within m_frame_menu
+m_accounts m_accounts
+m_expensecategory1 m_expensecategory1
+m_expensecategory2 m_expensecategory2
+m_payees m_payees
+m_dash6 m_dash6
+m_budgets m_budgets
+m_recurringactivity m_recurringactivity
+m_init m_init
+end type
+
+on m_maint.create
+this.Text="&Codes"
+this.Microhelp="Maintain System Codes"
+this.ToolBarItemName="Custom088!"
+this.ToolBarItemText="Codes,System Codes"
+this.ToolBarItemOrder=11
+this.Columns=4
+this.ToolBarItemSpace=2
+this.m_accounts=create m_accounts
+this.m_expensecategory1=create m_expensecategory1
+this.m_expensecategory2=create m_expensecategory2
+this.m_payees=create m_payees
+this.m_dash6=create m_dash6
+this.m_budgets=create m_budgets
+this.m_recurringactivity=create m_recurringactivity
+this.m_init=create m_init
+this.Item[]={this.m_accounts, &
+this.m_expensecategory1, &
+this.m_expensecategory2, &
+this.m_payees, &
+this.m_dash6, &
+this.m_budgets, &
+this.m_recurringactivity, &
+this.m_init}
+end on
+
+on m_maint.destroy
+destroy(this.m_accounts)
+destroy(this.m_expensecategory1)
+destroy(this.m_expensecategory2)
+destroy(this.m_payees)
+destroy(this.m_dash6)
+destroy(this.m_budgets)
+destroy(this.m_recurringactivity)
+destroy(this.m_init)
+end on
+
+type m_accounts from menu within m_maint
+end type
+
+on m_accounts.create
+this.Text="&Account Definitions"
+this.Microhelp="Maintain account definitions"
+this.ToolBarItemName="Custom094!"
+this.ToolBarItemText="Accts,Define Accounts"
+this.ToolBarItemOrder=1
+end on
+
+event clicked;/*  Open the Account Maintenance Sheet -
+     Only one instance is allowed  */
+OpenSheetWithParm ( w_account_maint, "ACCT~tAccount Definition",  &
+	ParentWindow, 0, Original!)
+end event
+
+type m_expensecategory1 from menu within m_maint
+end type
+
+on m_expensecategory1.create
+this.Text="Expense Category &1 (Major)"
+this.Microhelp="Maintain major expenses categories"
+this.ToolBarItemName="Custom030!"
+this.ToolBarItemText="Cat 1,Define Major Exp. Cat."
+this.ToolBarItemOrder=1
+end on
+
+event clicked;w_code_table_maint ls_maint_win
+
+/*  Open the Expense Category 1 Maintenance Sheet - 
+    Multiple instances are allowed  */
+OpenSheetWithParm ( ls_maint_win, "EXP1~tExpense Category 1", &
+	ParentWindow, 0, Original!)
+end event
+
+type m_expensecategory2 from menu within m_maint
+end type
+
+on m_expensecategory2.create
+this.Text="Expense Category &2 (Minor)"
+this.Microhelp="Maintain minor expense categories"
+this.ToolBarItemName="Custom031!"
+this.ToolBarItemText="Cat 2,Define Minor Exp. Cat."
+this.ToolBarItemOrder=3
+end on
+
+event clicked;w_code_table_maint ls_maint_win
+
+/*  Open the Expense Category 2 Maintenance Sheet - 
+    Multiple instances are allowed  */
+OpenSheetWithParm ( ls_maint_win, "EXP2~tExpense Category 2", &
+	ParentWindow, 0, Original!)
+end event
+
+type m_payees from menu within m_maint
+end type
+
+on m_payees.create
+this.Text="&Payee Names"
+this.Microhelp="Maintain common payee names"
+this.ToolBarItemName="Custom076!"
+this.ToolBarItemText="Payees,Define Payee Names"
+this.ToolBarItemOrder=4
+end on
+
+event clicked;w_code_table_maint ls_maint_win
+
+/*  Open the Payee's Names Maintenance Sheet - 
+    Multiple instances are allowed  */
+OpenSheetWithParm ( ls_maint_win, "NAME~tPayee Names",  &
+		ParentWindow, 0, Original!)
+end event
+
+type m_dash6 from menu within m_maint
+end type
+
+on m_dash6.create
+this.Text="-"
+end on
+
+type m_budgets from menu within m_maint
+end type
+
+on m_budgets.create
+this.Text="&Budget Maintenance"
+this.Microhelp="Maintain budget data"
+this.ToolBarItemName="Custom059!"
+this.ToolBarItemText="Budget,Budget Maintenance"
+this.ToolBarItemOrder=5
+end on
+
+event clicked;/*  Open the Budget Maintenance Sheet  */
+OpenSheet ( w_budget_maint, ParentWindow, 0, Original!)
+end event
+
+type m_recurringactivity from menu within m_maint
+end type
+
+on m_recurringactivity.create
+this.Text="&Recurring Activity"
+this.Microhelp="Setup recurring payments record"
+this.ToolBarItemName="Continue!"
+this.ToolBarItemText="Recurring,Define Recurring Activity"
+this.ToolBarItemOrder=6
+end on
+
+event clicked;/*  Open the Recurring Activity Maintenance Sheet  */
+OpenSheet ( w_recurring_activity_maint, ParentWindow, 0, Original!)
+end event
+
+type m_init from menu within m_maint
+end type
+
+on m_init.create
+this.Text="&Initialization Info"
+this.Microhelp="Customizations:  Change database, Name & Address, Color preferences"
+this.ToolBarItemName="SelectObject!"
+this.ToolBarItemText="Init,Initialization Information"
+this.ToolBarItemOrder=7
+end on
+
+event clicked;/*  Open the INI File Processing Dialog  */
+Open ( w_initialization )
+end event
+
+type m_information from menu within m_frame_menu
+m_dataformat m_dataformat
+m_graphformat m_graphformat
+m_bymonth m_bymonth
+m_budgetvsexpense m_budgetvsexpense
+m_taxdeduct m_taxdeduct
+m_cashadvantage m_cashadvantage
+end type
+
+on m_information.create
+this.Text="&Reports"
+this.Microhelp="Run reports"
+this.m_dataformat=create m_dataformat
+this.m_graphformat=create m_graphformat
+this.m_bymonth=create m_bymonth
+this.m_budgetvsexpense=create m_budgetvsexpense
+this.m_taxdeduct=create m_taxdeduct
+this.m_cashadvantage=create m_cashadvantage
+this.Item[]={this.m_dataformat, &
+this.m_graphformat, &
+this.m_bymonth, &
+this.m_budgetvsexpense, &
+this.m_taxdeduct, &
+this.m_cashadvantage}
+end on
+
+on m_information.destroy
+destroy(this.m_dataformat)
+destroy(this.m_graphformat)
+destroy(this.m_bymonth)
+destroy(this.m_budgetvsexpense)
+destroy(this.m_taxdeduct)
+destroy(this.m_cashadvantage)
+end on
+
+type m_dataformat from menu within m_information
+end type
+
+on m_dataformat.create
+this.Text="&Data Analysis"
+this.Microhelp="Analyze expenses, display as data"
+this.ToolBarItemName="EditDataTabular!"
+this.ToolBarItemText="Data,Run Data Analysis"
+this.ToolBarItemOrder=7
+this.ToolBarItemBarIndex=2
+this.ToolBarItemSpace=2
+end on
+
+event clicked;/*  Open an instance of the Expense Analysis -
+    Data Display format  */
+window lw_win_to_open
+
+OpenSheetWithParm ( lw_win_to_open, "D",  "w_analysis", &
+		ParentWindow, 0, Original!)
+end event
+
+type m_graphformat from menu within m_information
+end type
+
+on m_graphformat.create
+this.Text="&Graph Analysis"
+this.Microhelp="Analyze expenses, display as graph"
+this.ToolBarItemName="Graph!"
+this.ToolBarItemText="Pie Chart,Run Pie Chart Analysis"
+this.ToolBarItemOrder=8
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;/*  Open an instance of the Expense Analysis -
+    Graph Display format  */
+window lw_win_to_open
+
+OpenSheetWithParm ( lw_win_to_open, "G",  "w_analysis", &
+		ParentWindow, 0, Original!)
+end event
+
+type m_bymonth from menu within m_information
+end type
+
+on m_bymonth.create
+this.Text="&Expenses by Month"
+this.Microhelp="Display expenses for year with month-by-month breakdown"
+this.ToolBarItemName="ComputeToday5!"
+this.ToolBarItemText="by Month,Display Expenses by Month"
+this.ToolBarItemOrder=9
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;/*  Open an instance of the Expense by Month Analysis  */
+window lw_win_to_open
+
+OpenSheet ( lw_win_to_open, "w_expenses_by_month", &
+	ParentWindow, 0, Layered!)
+end event
+
+type m_budgetvsexpense from menu within m_information
+end type
+
+on m_budgetvsexpense.create
+this.Text="&Budget vs. Expense"
+this.Microhelp="Display expenses vs. budget for year with month-by-month breakdown"
+this.ToolBarItemName="Custom065!"
+this.ToolBarItemText="Budget,Expense vs. Budget"
+this.ToolBarItemOrder=10
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;/*  Open an instance of the Expense vs Budget by Month Analysis  */
+window lw_win_to_open
+
+OpenSheet ( lw_win_to_open, "w_expense_vs_budget", &
+	ParentWindow, 0, Layered!)
+end event
+
+type m_taxdeduct from menu within m_information
+end type
+
+on m_taxdeduct.create
+this.Text="&Tax Deductions"
+this.Microhelp="Display Tax Deductible Expenses"
+this.ToolBarItemOrder=11
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;/*  Open the Tax Deduction Analysis Sheet  */
+OpenSheet ( w_tax_deductions, ParentWindow, 0, Original!)
+end event
+
+type m_cashadvantage from menu within m_information
+end type
+
+on m_cashadvantage.create
+this.Text="&Financial Statement"
+this.Microhelp="View a Personal Financial Statement"
+this.ToolBarItemName="Custom090!"
+this.ToolBarItemText="Financial,Personal Finance Statement"
+this.ToolBarItemOrder=12
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;/*  Open the Personal Finance Analysis Sheet  */
+OpenSheet ( w_cash_advantage, ParentWindow, 0, Layered!)
+end event
+
+type m_history from menu within m_frame_menu
+m_displayhistory1 m_displayhistory1
+m_purgetohistory m_purgetohistory
+end type
+
+on m_history.create
+this.Text="&History"
+this.Microhelp="Items purged to history"
+this.m_displayhistory1=create m_displayhistory1
+this.m_purgetohistory=create m_purgetohistory
+this.Item[]={this.m_displayhistory1, &
+this.m_purgetohistory}
+end on
+
+on m_history.destroy
+destroy(this.m_displayhistory1)
+destroy(this.m_purgetohistory)
+end on
+
+type m_displayhistory1 from menu within m_history
+end type
+
+on m_displayhistory1.create
+this.Text="&Show History"
+this.Microhelp="Display items purged to history"
+end on
+
+event clicked;/*  Open the History Sheet  */
+OpenSheet ( w_history, ParentWindow, 0, Layered!)
+end event
+
+type m_purgetohistory from menu within m_history
+end type
+
+on m_purgetohistory.create
+this.Text="&Purge to History"
+this.Microhelp="Purge items to history"
+this.ToolBarItemName="DataPipeline!"
+this.ToolBarItemText="Purge,Purge to History"
+this.ToolBarItemOrder=14
+this.ToolBarItemSpace=2
+end on
+
+on m_purgetohistory.destroy
+end on
+
+event clicked;/*  Open the History Purge response dialog  */
+Open ( w_purge_to_history )
+end event
+
+type m_maintain from menu within m_frame_menu
+m_add m_add
+m_delete m_delete
+m_update m_update
+m_undelete m_undelete
+m_dash4 m_dash4
+m_sort m_sort
+m_filter m_filter
+end type
+
+on m_maintain.create
+this.Text="&Edit"
+this.ToolBarItemBarIndex=2
+this.m_add=create m_add
+this.m_delete=create m_delete
+this.m_update=create m_update
+this.m_undelete=create m_undelete
+this.m_dash4=create m_dash4
+this.m_sort=create m_sort
+this.m_filter=create m_filter
+this.Item[]={this.m_add, &
+this.m_delete, &
+this.m_update, &
+this.m_undelete, &
+this.m_dash4, &
+this.m_sort, &
+this.m_filter}
+end on
+
+on m_maintain.destroy
+destroy(this.m_add)
+destroy(this.m_delete)
+destroy(this.m_update)
+destroy(this.m_undelete)
+destroy(this.m_dash4)
+destroy(this.m_sort)
+destroy(this.m_filter)
+end on
+
+type m_add from menu within m_maintain
+end type
+
+on m_add.create
+this.Text="&Add"
+this.Microhelp="Insert a new item"
+this.ToolBarItemName="Insert5!"
+this.ToolBarItemText="Insert,Insert new Row"
+this.ToolBarItemOrder=1
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the insert event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_insert ( ) 
+end event
+
+type m_delete from menu within m_maintain
+end type
+
+on m_delete.create
+this.Text="&Delete"
+this.Microhelp="Delete the current item"
+this.ToolBarItemName="DeleteRow!"
+this.ToolBarItemText="Delete,Delete Current Row"
+this.ToolBarItemOrder=2
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the delete event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_delete ( ) 
+end event
+
+type m_update from menu within m_maintain
+end type
+
+on m_update.create
+this.Text="&Update"
+this.Microhelp="Update the database"
+this.ToolBarItemName="Update5!"
+this.ToolBarItemText="Update,Update Database"
+this.ToolBarItemOrder=3
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the delete event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_update ( ) 
+end event
+
+type m_undelete from menu within m_maintain
+end type
+
+on m_undelete.create
+this.Text="U&ndelete"
+this.Microhelp="Restore deleted rows"
+this.ToolBarItemName="Undo!"
+this.ToolBarItemText="Un-Del,Undelete Rows"
+this.ToolBarItemOrder=4
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the undelete event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_undelete ( )  
+end event
+
+type m_dash4 from menu within m_maintain
+end type
+
+on m_dash4.create
+this.Text="-"
+end on
+
+type m_sort from menu within m_maintain
+end type
+
+on m_sort.create
+this.Text="&Sort"
+this.Microhelp="Sort the data"
+this.ToolBarItemName="Sort!"
+this.ToolBarItemText="Sort,Sort the Rows"
+this.ToolBarItemOrder=5
+this.ToolBarItemBarIndex=2
+this.ToolBarItemSpace=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the sort event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_sort ( ) 
+end event
+
+type m_filter from menu within m_maintain
+end type
+
+on m_filter.create
+this.Text="&Filter"
+this.Microhelp="Filter the data"
+this.ToolBarItemName="Where!"
+this.ToolBarItemText="Filter, Filter Rows"
+this.ToolBarItemOrder=6
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;/*  Call the filter event on the currently active sheet  */
+w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = ParentWindow.GetActiveSheet (  ) 
+
+lw_active_win.Dynamic Event ct_filter ( ) 
+end event
+
+type m_tools from menu within m_frame_menu
+m_calculator m_calculator
+m_notepad m_notepad
+m_dash7 m_dash7
+m_copytoclipboard m_copytoclipboard
+end type
+
+on m_tools.create
+this.Text="&Tools"
+this.m_calculator=create m_calculator
+this.m_notepad=create m_notepad
+this.m_dash7=create m_dash7
+this.m_copytoclipboard=create m_copytoclipboard
+this.Item[]={this.m_calculator, &
+this.m_notepad, &
+this.m_dash7, &
+this.m_copytoclipboard}
+end on
+
+on m_tools.destroy
+destroy(this.m_calculator)
+destroy(this.m_notepad)
+destroy(this.m_dash7)
+destroy(this.m_copytoclipboard)
+end on
+
+type m_calculator from menu within m_tools
+end type
+
+on m_calculator.create
+this.Text="Cal&culator"
+this.Microhelp="Run Calculator program"
+this.ToolBarItemName="Compute!"
+this.ToolBarItemText="Calc,Run Calculator"
+this.ToolBarItemOrder=13
+this.ToolBarItemBarIndex=2
+this.ToolBarItemSpace=2
+end on
+
+event clicked;string ls_calc_program
+
+/*  Get the user-defined calculator program  */
+ls_calc_program = ProfileString ( gs_inifile, "Tools", "Calc", "calc.exe" ) 
+
+/*  Run the calculator program  */
+Run ( ls_calc_program ) 
+end event
+
+type m_notepad from menu within m_tools
+end type
+
+on m_notepad.create
+this.Text="&Notepad"
+this.Microhelp="Run Notepad program"
+this.ToolBarItemName="Custom070!"
+this.ToolBarItemText="Notes,Run Notepad"
+this.ToolBarItemOrder=14
+this.ToolBarItemBarIndex=2
+end on
+
+event clicked;string ls_note_program
+
+/*  Get the user-defined notepad program  */
+ls_note_program = ProfileString ( gs_inifile, "Tools", "NotePad", "notepad.exe" ) 
+
+/*  Run the notepad program  */
+Run ( ls_note_program ) 
+end event
+
+type m_dash7 from menu within m_tools
+end type
+
+on m_dash7.create
+this.Text="-"
+end on
+
+type m_copytoclipboard from menu within m_tools
+end type
+
+on m_copytoclipboard.create
+this.Text="Copy to Clip&board"
+this.Microhelp="Copy selected cells to the clipboard"
+this.ToolBarItemName="Copy!"
+this.ToolBarItemText="Copy,Copy to Clipboard"
+this.ToolBarItemOrder=15
+this.ToolBarItemBarIndex=2
+this.Enabled=false
+end on
+
+event clicked;w_sheet_ancestor lw_active_win
+
+/*  Get a reference to the active sheet  */
+lw_active_win = w_acct_mgr_frame.GetActiveSheet () 
+
+/*  Get the data from the selected cells in the active sheet
+   and copy to the clipboard  */
+ClipBoard ( lw_active_win.dw_1.Object.DataWindow.Selected.Data )
+end event
+
+type m_window from menu within m_frame_menu
+m_cascade m_cascade
+m_tile m_tile
+m_layer m_layer
+m_arrangeicons m_arrangeicons
+m_dash5 m_dash5
+m_toolbar m_toolbar
+end type
+
+on m_window.create
+this.Text="&Window"
+this.Microhelp="Arrange Windows"
+this.m_cascade=create m_cascade
+this.m_tile=create m_tile
+this.m_layer=create m_layer
+this.m_arrangeicons=create m_arrangeicons
+this.m_dash5=create m_dash5
+this.m_toolbar=create m_toolbar
+this.Item[]={this.m_cascade, &
+this.m_tile, &
+this.m_layer, &
+this.m_arrangeicons, &
+this.m_dash5, &
+this.m_toolbar}
+end on
+
+on m_window.destroy
+destroy(this.m_cascade)
+destroy(this.m_tile)
+destroy(this.m_layer)
+destroy(this.m_arrangeicons)
+destroy(this.m_dash5)
+destroy(this.m_toolbar)
+end on
+
+type m_cascade from menu within m_window
+end type
+
+on m_cascade.create
+this.Text="&Cascade"
+this.Microhelp="Arrange All as Cascaded"
+end on
+
+event clicked;/*  Arrange all sheets as Cascaded  */
+ParentWindow.ArrangeSheets ( Cascade! )
+end event
+
+type m_tile from menu within m_window
+end type
+
+on m_tile.create
+this.Text="&Tile"
+this.Microhelp="Arrange All as Tiled"
+end on
+
+event clicked;/*  Arrange all sheets as Tiled  */
+ParentWindow.ArrangeSheets ( Tile! )
+end event
+
+type m_layer from menu within m_window
+end type
+
+on m_layer.create
+this.Text="&Layer"
+this.Microhelp="Arrange All as Layered"
+end on
+
+event clicked;/*  Arrange all sheets as Layered  */
+ParentWindow.ArrangeSheets ( Layer! )
+end event
+
+type m_arrangeicons from menu within m_window
+end type
+
+on m_arrangeicons.create
+this.Text="&Arrange Icons"
+end on
+
+event clicked;/*  Arrange all minimized sheet icons  */
+ParentWindow.ArrangeSheets ( Icons! )
+end event
+
+type m_dash5 from menu within m_window
+end type
+
+on m_dash5.create
+this.Text="-"
+end on
+
+type m_toolbar from menu within m_window
+end type
+
+on m_toolbar.create
+this.Text="Toolbar"
+this.Microhelp="Toggle toolbar display"
+end on
+
+event clicked;/*  Toggle the toolbar display on and off  */
+If	ParentWindow.ToolBarVisible = FALSE Then
+	ParentWindow.ToolBarVisible = TRUE
+	this.checked = TRUE
+Else
+	ParentWindow.ToolBarVisible = FALSE
+	this.checked = FALSE
+End If 
+end event
+
+type m_help from menu within m_frame_menu
+m_helpindex m_helpindex
+m_searchhelp m_searchhelp
+m_about m_about
+end type
+
+on m_help.create
+this.Text="&Help"
+this.Microhelp="Display Help for the Application"
+this.m_helpindex=create m_helpindex
+this.m_searchhelp=create m_searchhelp
+this.m_about=create m_about
+this.Item[]={this.m_helpindex, &
+this.m_searchhelp, &
+this.m_about}
+end on
+
+on m_help.destroy
+destroy(this.m_helpindex)
+destroy(this.m_searchhelp)
+destroy(this.m_about)
+end on
+
+type m_helpindex from menu within m_help
+end type
+
+on m_helpindex.create
+this.Text="Help &Index"
+this.Microhelp="Display Program Help"
+end on
+
+event clicked;/*  Display program help using Index  */
+ShowHelp ( "cashtrak.hlp", Index! )
+end event
+
+type m_searchhelp from menu within m_help
+end type
+
+on m_searchhelp.create
+this.Text="&Search for Help on..."
+this.Microhelp="Search for help topic"
+end on
+
+event clicked;/*  Display program help using a Topic  */
+ShowHelp ( "cashtrak.hlp", KeyWord!, is_help_topic )
+end event
+
+type m_about from menu within m_help
+end type
+
+on m_about.create
+this.Text="&About..."
+this.Microhelp="About this application"
+end on
+
+event clicked;/*  Open the About the Application Window  */
+Open ( w_about ) 
+end event
+

@@ -1,0 +1,45 @@
+﻿//objectcomments DW that displays items purged to history
+release 5;
+datawindow(units=0 timer_interval=0 color=1073807359 processing=1 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no print.buttons=no print.preview.buttons=no grid.lines=0 grid.columnmove=no selected.mouse=no )
+header(height=64 color="536870912" )
+summary(height=0 color="536870912" )
+footer(height=0 color="536870912" )
+detail(height=72 color="536870912" )
+table(column=(type=char(6) updatewhereclause=yes name=account_code dbname="check_history.account_code" initial="null" )
+ column=(type=date updatewhereclause=yes name=posting_date dbname="check_history.posting_date" initial="today" )
+ column=(type=char(5) updatewhereclause=yes name=check_number dbname="check_history.check_number" )
+ column=(type=char(5) updatewhereclause=yes name=trans_number dbname="check_history.trans_number" )
+ column=(type=char(50) updatewhereclause=yes name=description dbname="check_history.description" )
+ column=(type=decimal(2) updatewhereclause=yes name=trans_amount dbname="check_history.trans_amount" initial="0" )
+ column=(type=char(6) updatewhereclause=yes name=exp_category1 dbname="check_history.exp_category1" initial="X" )
+ column=(type=char(6) updatewhereclause=yes name=exp_category2 dbname="check_history.exp_category2" initial="XX" )
+ retrieve="SELECT 	check_history.account_code, 
+			check_history.posting_date, 
+			check_history.check_number, 
+			check_history.trans_number, 
+			check_history.description, 
+			check_history.trans_amount, 
+			check_history.exp_category1, 
+			check_history.exp_category2 
+FROM 		check_history 
+ORDER BY check_history.posting_date ASC, 
+			check_history.check_number ASC, 
+			check_history.trans_number ASC, 
+			check_history.description ASC " )
+text(band=header alignment="2" text="Date"border="6" color="33554687" x="590" y="8" height="52" width="315"  name=posting_date_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Check #"border="6" color="33554687" x="914" y="8" height="52" width="206"  name=check_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Trans #"border="6" color="33554687" x="1129" y="8" height="52" width="210"  name=trans_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Description"border="6" color="33554687" x="1349" y="8" height="52" width="878"  name=description_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Amount"border="6" color="33554687" x="2235" y="8" height="52" width="329"  name=trans_amount_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Expense Category "border="6" color="33554687" x="2574" y="8" height="52" width="805"  name=exp_category1_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Sub Category"border="6" color="33554687" x="3387" y="8" height="52" width="741"  name=exp_category2_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Account"border="6" color="33554687" x="9" y="8" height="52" width="571"  name=account_code_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=1 alignment="0" tabsequence=32766 border="5" color="33554687" x="9" y="4" height="60" width="571" format="[general]"  name=account_code  tag="Same as Check Detail table" edit.name="drop_accts" dddw.name=dddw_acct_choice dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=no dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=2 alignment="2" tabsequence=32766 border="5" color="33554687" x="590" y="4" height="60" width="315" format="m/d/yy"  name=posting_date  tag="Same as Check Detail table" edit.name="MM/DD/YY" editmask.mask="MM/DD/YY" editmask.focusrectangle=no  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=3 alignment="2" tabsequence=32766 border="5" color="33554687" x="914" y="4" height="60" width="206" format="[general]"  name=check_number  tag="Same as Check Detail table" edit.limit=5 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=4 alignment="2" tabsequence=32766 border="5" color="33554687" x="1129" y="4" height="60" width="210" format="[general]"  name=trans_number  tag="Same as Check Detail table" edit.limit=5 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=5 alignment="0" tabsequence=32766 border="5" color="33554687" x="1349" y="4" height="60" width="878" format="[general]"  name=description  tag="Same as Check Detail table" edit.limit=50 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=6 alignment="2" tabsequence=32766 border="5" color="33554687" x="2235" y="4" height="60" width="329" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=trans_amount  tag="Same as Check Detail table" edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=7 alignment="0" tabsequence=32766 border="5" color="33554687" x="2574" y="4" height="60" width="805" format="[general]"  name=exp_category1  tag="Same as Check Detail table" edit.name="drop_exp_cat1" dddw.name=dddw_exp_cat1 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=no dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=8 alignment="0" tabsequence=32766 border="5" color="33554687" x="3387" y="4" height="60" width="741" format="[general]"  name=exp_category2  tag="Same as Check Detail table" edit.name="drop_exp_cat2" dddw.name=dddw_exp_cat2 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=no dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+htmltable(border="1" cellpadding="0" cellspacing="0" generatecss="no" nowrap="yes")  

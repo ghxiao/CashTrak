@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Project>
+  <Type Name="pb"/>
+  <Application Name="cashtrack"/>
+  <Libraries AppEntry="cashtrak.pbl">
+    <Library Path="cashtrak.pbl"/>
+    <Library Path="cashtrk2.pbl"/>
+    <Library Path="cashtrk3.pbl"/>
+  </Libraries>
+</Project>

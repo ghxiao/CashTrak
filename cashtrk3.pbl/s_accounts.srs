@@ -1,0 +1,6 @@
+﻿//objectcomments A structure to hold references to open statements
+global type s_accounts from structure
+    w_statement acct_window
+    string acct_type
+end type
+

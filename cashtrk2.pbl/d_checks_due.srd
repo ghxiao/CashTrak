@@ -1,0 +1,58 @@
+﻿//objectcomments Show recurring activity now due
+release 5;
+datawindow(units=0 timer_interval=0 color=82889382 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=113 color="536870912" )
+summary(height=1 color="536870912" )
+footer(height=1 color="536870912" )
+detail(height=65 color="536870912" )
+table(column=(type=char(6) update=yes updatewhereclause=yes key=yes name=account_code dbname="check_detail.account_code" initial="null" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=balance_type dbname="check_detail.balance_type" initial="N" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category1 dbname="check_detail.exp_category1" initial="X" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category2 dbname="check_detail.exp_category2" initial="XX" )
+ column=(type=date update=yes updatewhereclause=yes key=yes name=posting_date dbname="check_detail.posting_date" initial="today" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=check_number dbname="check_detail.check_number" initial="spaces" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=trans_number dbname="check_detail.trans_number" initial="spaces" )
+ column=(type=char(50) update=yes updatewhereclause=yes key=yes name=description dbname="check_detail.description" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes key=yes name=trans_amount dbname="check_detail.trans_amount" initial="0" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes name=exp_amount dbname="check_detail.exp_amount" initial="0" )
+ column=(type=char(40) update=yes updatewhereclause=yes name=memo_fld dbname="check_detail.memo_fld" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=post_type dbname="check_detail.post_type" initial="C" values="Check	C/Withdraw	W/Deposit	D/Payment	P/" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=tax_exempt dbname="check_detail.tax_exempt" initial="N" )
+ column=(type=char(1) updatewhereclause=yes name=pay_it dbname="compute_0014" initial="N" values="	Y/	N" )
+ column=(type=long updatewhereclause=yes name=recurring_row dbname="check_detail.0" )
+ retrieve="SELECT 	check_detail.account_code,   
+         check_detail.balance_type,   
+         check_detail.exp_category1,   
+         check_detail.exp_category2,   
+         check_detail.posting_date,   
+         check_detail.check_number,   
+         check_detail.trans_number,   
+         check_detail.description,   
+         check_detail.trans_amount,   
+         check_detail.exp_amount,   
+         check_detail.memo_fld,   
+         check_detail.post_type,   
+         check_detail.tax_exempt,   
+         'N',   
+         0  
+FROM 		check_detail   
+" update="check_detail" updatewhere=0 updatekeyinplace=no  sort="description A " )
+text(band=header alignment="2" text="Pay?"border="6" color="33554687" x="10" y="4" height="105" width="174"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Account"border="6" color="33554687" x="193" y="4" height="105" width="755"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Posting
+Date"border="6" color="33554687" x="956" y="4" height="105" width="220"  name=posting_date_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Check
+#"border="6" color="33554687" x="1185" y="4" height="105" width="202"  name=check_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Trans.
+#"border="6" color="33554687" x="1395" y="4" height="105" width="211"  name=trans_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Description"border="6" color="33554687" x="1614" y="4" height="105" width="814"  name=description_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Amount"border="6" color="33554687" x="2437" y="4" height="105" width="266"  name=trans_amount_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=14 alignment="0" tabsequence=10 border="0" color="0" x="46" y="4" height="57" width="60" format="[general]"  name=pay_it checkbox.text="" checkbox.on="Y" checkbox.off="N" checkbox.lefttext=yes checkbox.scale=no checkbox.threed=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="79741120" )
+column(band=detail id=1 alignment="0" tabsequence=20 border="5" color="33554687" x="193" y="4" height="57" width="755" format="[general]"  name=account_code edit.name="acct_dddw" dddw.name=dddw_acct_choice dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=5 alignment="0" tabsequence=30 border="5" color="33554687" x="956" y="4" height="57" width="220" format="m/d/yy"  name=posting_date  tag="The date the item was posted" edit.name="MM/DD/YY" editmask.mask="MM/DD/YY" editmask.focusrectangle=no  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=6 alignment="2" tabsequence=40 border="5" color="33554687" x="1185" y="4" height="57" width="206" format="[general]"  name=check_number  tag="The check number of the item" edit.limit=5 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=7 alignment="2" tabsequence=50 border="5" color="33554687" x="1395" y="4" height="57" width="206" format="[general]"  name=trans_number  tag="A transaction number for the item." edit.limit=5 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=8 alignment="0" tabsequence=60 border="5" color="33554687" x="1614" y="4" height="57" width="810" format="[general]"  name=description  tag="A description of the item or activity." edit.limit=50 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=9 alignment="1" tabsequence=70 border="5" color="33554687" x="2437" y="4" height="57" width="266" format="$###,###.00"  name=trans_amount  tag="The amount of the transaction" edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=15 alignment="0" tabsequence=32766 border="0" color="79741120" x="2487" y="104" height="77" width="129" format="[general]"  name=recurring_row edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="79741120" )
+  
