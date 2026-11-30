@@ -1,0 +1,9 @@
+﻿$PBExportHeader$s_graph_drilldown.srs
+$PBExportComments$A structure to hold information for the graph_drill_down
+global type s_graph_drilldown from structure
+	string		category
+	date		start_date
+	date		end_date
+	window		lw_parent
+end type
+

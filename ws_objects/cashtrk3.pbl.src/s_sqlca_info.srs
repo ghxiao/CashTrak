@@ -1,0 +1,15 @@
+﻿$PBExportHeader$s_sqlca_info.srs
+$PBExportComments$Structure to hold DB Connect Information
+global type s_sqlca_info from structure
+    string dbms
+    string database
+    string servername
+    string userid
+    string databasepassword
+    string logid
+    string logpassword
+    string dbparm
+    boolean autocommit
+    boolean changed
+end type
+

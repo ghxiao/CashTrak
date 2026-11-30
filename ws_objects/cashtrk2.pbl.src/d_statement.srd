@@ -1,0 +1,75 @@
+﻿$PBExportHeader$d_statement.srd
+$PBExportComments$Checking, Savings, CreditCard Statement
+release 5;
+datawindow(units=0 timer_interval=0 color=1086381248 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=277 color="536870912" )
+summary(height=1 color="536870912" )
+footer(height=105 color="536870912" )
+detail(height=65 color="536870912" )
+table(column=(type=char(1) update=yes name=balance_type dbname="check_detail.balance_type" values="	Y/	N" )
+ column=(type=char(6) name=exp_category1 dbname="check_detail.exp_category1" )
+ column=(type=char(6) name=exp_category2 dbname="check_detail.exp_category2" )
+ column=(type=date update=yes key=yes name=posting_date dbname="check_detail.posting_date" initial="today" )
+ column=(type=char(5) update=yes key=yes name=check_number dbname="check_detail.check_number" )
+ column=(type=char(5) update=yes key=yes name=trans_number dbname="check_detail.trans_number" )
+ column=(type=char(6) key=yes name=account_code dbname="check_detail.account_code" )
+ column=(type=char(50) update=yes key=yes name=description dbname="check_detail.description" )
+ column=(type=decimal(2) update=yes key=yes name=trans_amount dbname="check_detail.trans_amount" )
+ column=(type=char(40) name=memo_fld dbname="check_detail.memo_fld" )
+ column=(type=char(1) name=post_type dbname="check_detail.post_type" )
+ column=(type=char(1) name=tax_exempt dbname="check_detail.tax_exempt" )
+ column=(type=decimal(2) update=yes name=exp_amount dbname="check_detail.exp_amount" )
+ column=(type=decimal(2) name=start_balance dbname="check_codes.acct_balance" )
+ retrieve="SELECT 	check_detail.balance_type,
+ 			check_detail.exp_category1, 
+			check_detail.exp_category2, 
+			check_detail.posting_date, 
+			check_detail.check_number, 
+			check_detail.trans_number, 
+			check_detail.account_code, 
+			check_detail.description, 
+			check_detail.trans_amount, 
+			check_detail.memo_fld, 
+			check_detail.post_type, 
+			check_detail.tax_exempt, 
+			check_detail.exp_amount, 
+			check_codes.acct_balance 
+FROM 		check_detail, check_codes 
+WHERE 	( check_detail.account_code = check_codes.code_value ) 
+AND 		( check_detail.account_code = :acct_code_arg ) 
+ORDER BY check_detail.posting_date ASC, 
+			check_detail.check_number ASC, 
+			check_detail.trans_number ASC, 
+			check_detail.description ASC " update="check_detail" updatewhere=0 updatekeyinplace=yes arguments=(("acct_code_arg", string)) )
+text(band=header alignment="0" text="Activity as of "border="1" color="16711680" x="1870" y="36" height="65" width="814"  name=acct_date  font.face="MS Sans Serif" font.height="-11" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=header alignment="2" text="CLEAR"border="0" color="33554687" x="28" y="8" height="261" width="37"  name=balance_type_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Posting
+Date"border="0" color="33554687" x="142" y="164" height="105" width="161"  name=posting_date_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Check
+No."border="0" color="33554687" x="389" y="164" height="105" width="142"  name=check_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Trans
+No"border="0" color="33554687" x="586" y="164" height="105" width="124"  name=trans_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Item"border="0" color="33554687" x="906" y="224" height="53" width="92"  name=description_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Amount"border="0" color="33554687" x="1619" y="224" height="53" width="165"  name=trans_amount_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Balance"border="0" color="33554687" x="2026" y="224" height="53" width="179"  name=balance_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Statement
+Balance"border="0" color="33554687" x="2355" y="172" height="105" width="220"  name=stmt_balance_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.underline="1" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Account #"border="0" color="16711680" x="284" y="44" height="65" width="266"  name=acct_head  font.face="MS Sans Serif" font.height="-11" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=header alignment="0" text="text"border="0" color="16711680" x="627" y="44" height="65" width="1089"  name=acct_num  font.face="MS Sans Serif" font.height="-11" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=header alignment="0" expression="today()"border="0" color="16711680" x="2286" y="40" height="57" width="357" format="[general]"  font.face="MS Sans Serif" font.height="-11" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+line(band=detail x1="19" y1="60" x2="2652" y2="60" pen.style="0" pen.width="5" pen.color="12632256"  background.mode="2" background.color="16777215" )
+column(band=detail id=8 alignment="0" tabsequence=50 border="0" color="8388608" x="727" y="4" height="57" width="819" format="[general]"  name=description edit.limit=50 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.required=yes edit.nilisnull=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=4 alignment="0" tabsequence=20 border="0" color="33554687" x="115" y="4" height="57" width="261" format="[general]"  name=posting_date editmask.required=yes editmask.mask="mm/dd/yy"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=5 alignment="0" tabsequence=30 border="0" color="33554687" x="398" y="4" height="57" width="142" format="[general]"  name=check_number edit.limit=5 edit.case=upper edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=6 alignment="0" tabsequence=40 border="0" color="33554687" x="563" y="4" height="57" width="142" format="[general]"  name=trans_number edit.limit=5 edit.case=upper edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=9 alignment="1" tabsequence=60 border="0" color="33554687" x="1541" y="4" height="57" width="353" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=trans_amount edit.limit=0 edit.case=any edit.autoselect=yes edit.required=yes edit.nilisnull=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=detail alignment="1" expression="(cumulativeSum(   trans_amount   for all ) + start_balance) "border="0" color="33554687" x="1911" y="4" height="57" width="353" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=my_bal  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=detail alignment="1" expression="(cumulativeSum( if(  balance_type  = 'Y',  trans_amount , 0) for all) + start_balance) 
+"border="0" color="33554687" x="2282" y="4" height="57" width="353" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=bank_bal  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=1 alignment="2" tabsequence=10 border="0" color="0" x="19" y="4" height="57" width="65" format="[general]"  name=balance_type checkbox.text="" checkbox.on="Y" checkbox.off="N" checkbox.scale=no checkbox.threed=yes  font.face="MS Sans Serif" font.height="-8" font.weight="700"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="16777215" )
+column(band=summary id=14 alignment="0" tabsequence=32766 border="0" color="16777215" x="1633" y="20" height="57" width="897" format="[general]"  name=start_balance edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Arial" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="16777215" )
+compute(band=footer alignment="0" expression="'Page ' + page() + ' of ' + pageCount()"border="0" color="33554687" x="28" y="12" height="85" width="1153" format="[general]"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=footer alignment="0" text="Balances:"border="0" color="128" x="1523" y="24" height="53" width="334"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=footer alignment="1" expression="last(  my_bal  for all )"border="1" color="128" x="1911" y="16" height="57" width="348" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=overall_balance  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=footer alignment="1" expression="last(  bank_bal  for all )
+"border="1" color="128" x="2309" y="16" height="57" width="321" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=overall_stmt_balance  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )

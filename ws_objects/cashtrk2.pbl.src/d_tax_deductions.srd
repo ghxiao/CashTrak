@@ -1,0 +1,40 @@
+﻿$PBExportHeader$d_tax_deductions.srd
+$PBExportComments$Calculate Tax Deductions
+release 5;
+datawindow(units=0 timer_interval=0 color=82889382 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=65 color="536870912" )
+summary(height=77 color="536870912" )
+footer(height=1 color="536870912" )
+detail(height=1 color="553648127" )
+table(column=(type=char(50) name=check_codes_code_display dbname="check_codes.code_display" )
+ column=(type=decimal(4) name=check_detail_exp_amount dbname="check_detail.exp_amount" )
+ column=(type=date name=check_detail_posting_date dbname="check_detail.posting_date" initial="today" )
+ column=(type=long name=compute_0004 dbname="compute_0004" )
+ retrieve="SELECT 	check_codes.code_display, 
+			check_detail.exp_amount, 
+			check_detail.posting_date,
+			1 
+FROM 		check_codes, check_detail 
+WHERE 	( check_detail.exp_category2 = check_codes.code_value ) 
+AND 		( check_detail.tax_exempt = 'Y' ) 
+AND 		( check_detail.exp_category1 <> 'X' ) 
+
+UNION 
+
+SELECT 	check_codes.code_display, 
+			check_history.exp_amount, 
+			check_history.posting_date,
+			2 
+FROM 		check_codes, check_history 
+WHERE 	( check_codes.code_value = check_history.exp_category2 ) 
+AND 		( check_history.tax_exempt = 'Y' ) 
+AND 		( check_history.exp_category1 <> 'X' ) " filter="year( check_detail_posting_date ) =  sel_year " arguments=(("sel_year", number))  sort="check_codes_code_display A " )
+group(level=1 header.height=73 trailer.height=1 by=("check_codes_code_display" ) header.color="536870912" trailer.color="536870912" )
+text(band=header alignment="2" text="Tax Category"border="6" color="33554687" x="33" y="8" height="53" width="791"  name=check_codes_code_display_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Deductible Amount"border="6" color="33554687" x="828" y="8" height="53" width="714"  name=check_detail_trans_amount_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=header.1 id=1 alignment="0" tabsequence=32766 border="5" color="33554687" x="33" y="8" height="57" width="791" format="[general]"  name=check_codes_code_display  tag="The display value of the code definition" edit.limit=50 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=header.1 alignment="1" expression="sum(   check_detail_exp_amount   for group 1 )"border="5" color="33554687" x="828" y="8" height="57" width="714" format="$###,##0.00;[RED]($###,##0.00)"  name=total_for_cat  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="553648127" )
+compute(band=summary alignment="0" expression="~"Total Tax Deductions for ~" + string (sel_year, ~"0000~") "border="5" color="33554687" x="33" y="8" height="61" width="791" format="[GENERAL]"  name=tot_text  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+compute(band=summary alignment="1" expression="sum(   check_detail_exp_amount   for all )"border="5" color="33554687" x="828" y="8" height="61" width="714" format="$###,##0.00;[RED]($###,##0.00)"  name=tot_amt  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=4 alignment="0" tabsequence=32766 border="0" color="33554687" x="773" y="24" height="53" width="69" format="[general]"  name=compute_0004 edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=3 alignment="0" tabsequence=32766 border="0" color="33554687" x="334" y="24" height="61" width="439" format="[general]"  name=check_detail_posting_date edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )

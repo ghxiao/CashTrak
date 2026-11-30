@@ -1,0 +1,68 @@
+﻿$PBExportHeader$d_withdraw_detail.srd
+$PBExportComments$Withdrawal Slip Details
+release 5;
+datawindow(units=0 timer_interval=0 color=32047103 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=1 color="536870912" )
+summary(height=1 color="536870912" )
+footer(height=1 color="536870912" )
+detail(height=3257 color="536870912" )
+table(column=(type=char(6) update=yes updatewhereclause=yes key=yes name=acct_code dbname="check_detail.account_code" initial="" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=balance_type dbname="check_detail.balance_type" initial="N" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category1 dbname="check_detail.exp_category1" initial="E4" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category2 dbname="check_detail.exp_category2" initial="CA" )
+ column=(type=date update=yes updatewhereclause=yes key=yes name=posting_date dbname="check_detail.posting_date" initial="today" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=check_number dbname="check_detail.check_number" initial="    " )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=trans_number dbname="check_detail.trans_number" initial="    " )
+ column=(type=char(50) update=yes updatewhereclause=yes key=yes name=description dbname="check_detail.description" initial="---- Withdrawal ----" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes key=yes name=trans_amount dbname="check_detail.trans_amount" initial="0" )
+ column=(type=char(40) update=yes updatewhereclause=yes name=memo_fld dbname="check_detail.memo_fld" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=post_type dbname="check_detail.post_type" initial="W" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=tax_exempt dbname="check_detail.tax_exempt" initial="N" values="Tax-Exempt	Y/Tax-Exempt	N" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes name=exp_amount dbname="check_detail.exp_amount" initial="0" )
+ retrieve="SELECT 	check_detail.account_code, 
+			check_detail.balance_type, 
+			check_detail.exp_category1, 
+			check_detail.exp_category2, 
+			check_detail.posting_date, 
+			check_detail.check_number, 
+			check_detail.trans_number, 
+			check_detail.description, 
+			check_detail.trans_amount, 
+			check_detail.memo_fld, 
+			check_detail.post_type, 
+			check_detail.tax_exempt, 
+			check_detail.exp_amount 
+FROM 		check_detail 
+WHERE 	( check_detail.account_code = :acct_code_arg ) 
+AND 		( check_detail.trans_amount = :amt_arg ) 
+AND 		( check_detail.check_number = :chk_no_arg ) 
+AND 		( check_detail.description = :desc_arg ) 
+AND 		( check_detail.posting_date = :post_date_arg ) 
+AND 		( check_detail.trans_number = :trans_no_arg ) " update="check_detail" updatewhere=0 updatekeyinplace=no arguments=(("acct_code_arg", string),("post_date_arg", date),("chk_no_arg", string),("trans_no_arg", string),("desc_arg", string),("amt_arg", number)) )
+column(band=detail id=11 alignment="0" tabsequence=32766 border="0" color="0" x="7022" y="476" height="69" width="997" format="[general]"  name=post_type edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Arial" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="16777215" )
+column(band=detail id=13 alignment="0" tabsequence=32766 border="0" color="0" x="8124" y="480" height="57" width="897" format="[general]"  name=exp_amount edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Arial" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=detail alignment="2" text="D"border="6" color="128" x="37" y="8" height="181" width="156"  name=initial  font.face="Script" font.height="-36" font.weight="400"  font.family="4" font.pitch="2" font.charset="-1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text=""border="0" color="0" x="55" y="260" height="109" width="266"  name=pay_txt  font.face="MS Sans Serif" font.height="-8" font.weight="700"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+line(band=detail x1="65" y1="452" x2="2026" y2="452" pen.style="0" pen.width="5" pen.color="0"  background.mode="2" background.color="15269887" )
+compute(band=detail alignment="0" expression="num_to_words ( trans_amount  )"border="0" color="0" x="69" y="396" height="57" width="1943" format="[GENERAL]"  name=words  font.face="Arial" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="1" text="Check #"border="0" color="0" x="1925" y="24" height="53" width="380"  name=chk_text  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="1" text="Trans #"border="0" color="0" x="1943" y="112" height="53" width="362"  name=trans_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="1" text="Date:"border="0" color="0" x="1898" y="200" height="53" width="257"  name=dte_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="---------- WITHDRAWAL ----------"border="0" color="0" x="430" y="228" height="53" width="1527"  name=title_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="2" text="Memo"border="0" color="0" x="257" y="504" height="53" width="243"  name=memo_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="Expense Category 1"border="0" color="0" x="878" y="504" height="53" width="796"  name=exp1_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="Post-To Account"border="0" color="0" x="1381" y="652" height="53" width="778"  name=post_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="Expense Category 2"border="0" color="0" x="1765" y="504" height="53" width="718"  name=exp2_txt  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+column(band=detail id=12 alignment="0" tabsequence=60 border="0" color="0" x="2076" y="416" height="53" width="471" format="[general]"  name=tax_exempt checkbox.text="Tax-Exempt" checkbox.on="Y" checkbox.off="N" checkbox.scale=no checkbox.threed=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="15269887" )
+column(band=detail id=6 alignment="2" tabsequence=10 border="5" color="33554687" x="2364" y="24" height="53" width="183" format="[general]"  name=check_number edit.limit=5 edit.case=upper edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=7 alignment="2" tabsequence=20 border="5" color="33554687" x="2364" y="112" height="53" width="183" format="[general]"  name=trans_number edit.limit=0 edit.case=upper edit.autoselect=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=5 alignment="2" tabsequence=30 border="5" color="33554687" x="2190" y="200" height="53" width="357" format="[general]"  name=posting_date editmask.required=yes editmask.mask="mm/dd/yy"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=9 alignment="1" tabsequence=50 border="5" color="33554687" x="2053" y="312" height="53" width="494" format="$###,##0.00"  name=trans_amount editmask.required=yes editmask.mask="[currency(7)]"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=8 alignment="0" tabsequence=40 border="5" color="33554687" x="467" y="312" height="53" width="1555" format="[general]"  name=description dddw.name=dddw_payees dddw.displaycolumn=code_display dddw.datacolumn=code_display dddw.percentwidth=100 dddw.lines=5 dddw.limit=50 dddw.allowedit=yes dddw.useasborder=no dddw.case=any dddw.required=yes dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=10 alignment="0" tabsequence=70 border="5" color="33554687" x="37" y="576" height="193" width="622" format="[general]"  name=memo_fld edit.limit=40 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autovscroll=yes edit.vscrollbar=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=3 alignment="0" tabsequence=80 border="5" color="33554687" x="705" y="576" height="53" width="910" format="[general]"  name=exp_category1 dddw.name=dddw_exp_cat1 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=7 dddw.limit=2 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=1 alignment="0" tabsequence=100 border="5" color="33554687" x="837" y="724" height="53" width="1719" format="[general]"  name=acct_code dddw.name=dddw_acct_choice dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=5 dddw.limit=0 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.required=yes dddw.nilisnull=yes dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=4 alignment="0" tabsequence=90 border="5" color="33554687" x="1646" y="576" height="53" width="910" format="[general]"  name=exp_category2 dddw.name=dddw_exp_cat2 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=7 dddw.limit=2 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=detail alignment="0" text="John Q. Doe"border="0" color="0" x="225" y="16" height="53" width="1166"  name=line1  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="1234 Any Street"border="0" color="0" x="225" y="72" height="53" width="1166"  name=line2  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )
+text(band=detail alignment="0" text="Anytown, MA 00000-1234"border="0" color="0" x="225" y="128" height="53" width="1166"  name=line3  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" font.italic="1" background.mode="2" background.color="15269887" )

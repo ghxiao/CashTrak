@@ -1,0 +1,72 @@
+﻿$PBExportHeader$num_to_words.srf
+$PBExportComments$A function to convert a number to words
+global type num_to_words from function_object
+end type
+
+forward prototypes
+global function string num_to_words (decimal number_to_convert)
+end prototypes
+
+global function string num_to_words (decimal number_to_convert);STRING ls_ones, ls_teen, ls_tens, ls_number_string, ls_converted, ls_cents
+
+ls_ones = "     One  Two  ThreeFour Five Six  SevenEightNine "
+ls_teen = "Ten      Eleven   Twelve   Thirteen Fourteen Fifteen  Sixteen  SeventeenEightteen Nineteen "
+ls_tens = "Twenty Thirty Forty  Fifty  Sixty  SeventyEighty Ninety"
+
+/*  Store whole dollar amount to a string  */
+If number_to_convert < 0 Then
+	number_to_convert = number_to_convert * -1
+End If 
+ 
+ls_number_string = String ( number_to_convert, "000000.00" )
+
+/*  Check for Hundred(s) of Thousand(s)  */
+If Long ( Mid ( ls_number_string, 1, 1 ) ) > 0 Then
+	ls_converted = Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 1, 1) ) *5+1, 5 ) ) + " Hundred "
+	If Mid ( ls_number_string, 2, 2 ) = "00" Then
+		ls_converted = ls_converted + "Thousand "
+	End If 
+End If 
+
+/*  Check for Ten(s) of Thousand(s)  */
+If Long ( Mid ( ls_number_string, 2, 1 ) ) > 1 Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_tens, Long ( Mid ( ls_number_string, 2, 1 ) ) *7 - 13, 7 ) )
+	If Long ( Mid ( ls_number_string, 3, 1 ) ) > 0 Then
+		ls_converted = ls_converted + "-" + Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 3, 1 ) ) *5+1, 5 ) )
+	End If 
+	ls_converted = ls_converted + " Thousand "
+ElseIf Long ( Mid ( ls_number_string, 2, 1 ) ) = 1 Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_teen, Long ( Mid ( ls_number_string, 3, 1 ) ) *9+1, 9) ) + " Thousand "
+ElseIf Long ( Mid ( ls_number_string, 3, 1 ) ) = 1 Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 3, 1 ) ) *5+1, 5 ) ) + " Thousand "
+End If 
+
+/*  Check for Hundred(s)  */
+If Mid ( ls_number_string, 4, 1 ) > "0" Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 4, 1 ) ) *5+1, 5 ) ) + " Hundred "
+End If
+
+/*  Check for Tens and Ones  */
+If Long ( Mid ( ls_number_string, 5, 1 ) )  > 1 Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_tens, Long ( Mid ( ls_number_string, 5, 1 ) ) *7-13, 7 ) )
+	If Long ( Mid ( ls_number_string, 6, 1 ) ) > 0 Then
+		ls_converted = ls_converted + "-" + Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 6, 1 ) ) *5+1, 5 ) )
+	End If
+ElseIf Long ( Mid ( ls_number_string, 5, 1 ) ) = 1 Then
+	ls_converted = ls_converted + Trim ( Mid ( ls_teen, Long ( Mid ( ls_number_string, 6, 1 ) ) *9+1, 9 ) )
+Else
+	ls_converted = ls_converted + Trim ( Mid ( ls_ones, Long ( Mid ( ls_number_string, 6, 1 ) ) *5+1, 5 ) )
+End If
+
+/*  Convert decimal places to a string containing cents  */
+ls_cents = Mid ( ls_number_string, 8, 2 ) 
+
+If ls_converted = "" Then
+	ls_converted = "Zero"
+End If
+
+ls_converted = ls_converted + " and " + ls_cents + "/100 Dollars"
+
+RETURN ls_converted
+end function
+

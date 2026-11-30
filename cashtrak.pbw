@@ -3,4 +3,5 @@ Save Format v3.0(19990112)
  0 "cashtrack.pbt";
 @end;
 DefaultTarget "cashtrack.pbt";
+DefaultExportEncode "UTF-8";
 DefaultRemoteTarget "cashtrack.pbt";

@@ -1,0 +1,23 @@
+﻿$PBExportHeader$d_all_accounts.srd
+$PBExportComments$List all accounts for split payments choice
+release 5;
+datawindow(units=0 timer_interval=0 color=1090519039 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no print.buttons=no print.preview.buttons=no )
+summary(height=0 color="536870912" )
+footer(height=0 color="536870912" )
+detail(height=76 color="536870912" )
+table(column=(type=char(50) updatewhereclause=yes name=code_display dbname="check_codes.code_display" )
+ column=(type=char(6) updatewhereclause=yes name=code_value dbname="check_codes.code_value" )
+ retrieve="SELECT 	check_codes.code_display, 
+			check_codes.code_value 
+FROM 		check_codes 
+WHERE 	check_codes.code_category = 'ACCT' 
+ORDER BY check_codes.code_value ASC, 
+			check_codes.code_display ASC " )
+group(level=1 header.height=68 trailer.height=0 by=("type" ) header.color="536870912" trailer.color="536870912" )
+compute(band=header.1 alignment="0" expression="If (Left(  code_value,2) = 'CH', '  Checking', If (Left(code_value,2 ) = 'CC', '  Credit Card', If (Left(code_value, 2 ) = 'SA', '  Savings', '  Loans' ) ) ) "border="0" color="128" x="37" y="4" height="60" width="1120" format="[GENERAL]"  name=type  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+bitmap(band=detail filename="loan.bmp" x="105" y="4" height="64" width="73" border="0" visible="1~tIf ( Left (  code_value, 2 ) = 'LO', 1, 0 )" )
+bitmap(band=detail filename="checking.bmp" x="105" y="4" height="64" width="73" border="0" visible="1~tIf ( Left (  code_value, 2 ) = 'CH', 1, 0 )" )
+bitmap(band=detail filename="savings.bmp" x="105" y="4" height="64" width="73" border="0" visible="1~tIf ( Left (  code_value, 2 ) = 'SA', 1, 0 )" )
+bitmap(band=detail filename="credit.bmp" x="105" y="4" height="64" width="73" border="0" visible="1~tIf ( Left (  code_value, 2 ) = 'CC', 1, 0 )" )
+column(band=detail id=1 alignment="0" tabsequence=32766 border="0" color="33554432" x="210" y="4" height="60" width="974" format="[general]"  name=code_display  tag="The display value of the code definition" edit.limit=50 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+htmltable(border="1" cellpadding="0" cellspacing="0" generatecss="no" nowrap="yes")

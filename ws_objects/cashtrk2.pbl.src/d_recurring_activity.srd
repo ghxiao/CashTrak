@@ -1,0 +1,65 @@
+﻿$PBExportHeader$d_recurring_activity.srd
+$PBExportComments$Display recurring activity entries for updates
+release 5;
+datawindow(units=0 timer_interval=0 color=82889382 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=65 color="536870912" )
+summary(height=5 color="536870912" )
+footer(height=1 color="536870912" )
+detail(height=577 color="536870912"  height.autosize=yes)
+table(column=(type=char(6) update=yes updatewhereclause=yes key=yes name=account_code dbname="check_recurring.account_code" initial="CHK01" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category1 dbname="check_recurring.exp_category1" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category2 dbname="check_recurring.exp_category2" )
+ column=(type=date update=yes updatewhereclause=yes name=last_posting_date dbname="check_recurring.last_posting_date" initial="01/01/50" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=frequency dbname="check_recurring.frequency" initial="M" values="Weekly	W/Bi-Monthly	B/Monthly	M/Semi-Annual	S/Yearly	Y/" )
+ column=(type=char(5) update=yes updatewhereclause=yes name=pay_date1 dbname="check_recurring.pay_date1" )
+ column=(type=char(5) update=yes updatewhereclause=yes name=pay_date2 dbname="check_recurring.pay_date2" )
+ column=(type=char(50) update=yes updatewhereclause=yes key=yes name=description dbname="check_recurring.description" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes key=yes name=trans_amount dbname="check_recurring.trans_amount" initial="0" )
+ column=(type=char(40) update=yes updatewhereclause=yes name=memo_fld dbname="check_recurring.memo_fld" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=post_type dbname="check_recurring.post_type" initial="C" values="Check	C/Withdraw	W/Deposit	D/Payment	P/" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=tax_exempt dbname="check_recurring.tax_exempt" initial="N" values="Tax	Y/Tax	N" )
+ column=(type=long update=yes updatewhereclause=yes name=notification_days dbname="check_recurring.notification_days" )
+ retrieve="SELECT	check_recurring.account_code,
+ 			check_recurring.exp_category1,
+			check_recurring.exp_category2,
+ 			check_recurring.last_posting_date,
+ 			check_recurring.frequency,
+			check_recurring.pay_date1,
+ 			check_recurring.pay_date2,
+ 			check_recurring.description, 
+			check_recurring.trans_amount, 
+			check_recurring.memo_fld,
+ 			check_recurring.post_type,
+ 			check_recurring.tax_exempt,
+ 			check_recurring.notification_days 
+  FROM 	check_recurring " update="check_recurring" updatewhere=0 updatekeyinplace=no )
+text(band=header alignment="2" text="Account Code"border="6" color="33554687" x="14" y="4" height="53" width="631"  name=account_code_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Frequency"border="6" color="33554687" x="659" y="4" height="53" width="334"  name=frequency_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Description"border="6" color="33554687" x="1006" y="4" height="53" width="709"  name=description_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Amount"border="6" color="33554687" x="1729" y="4" height="53" width="311"  name=trans_amount_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=header alignment="2" text="Post Type"border="6" color="33554687" x="2058" y="4" height="53" width="403"  name=post_type_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=4 alignment="0" tabsequence=32766 border="5" color="33554687" x="535" y="296" height="53" width="371" format="m/d/yy"  name=last_posting_date  tag="The date of the last posting" edit.name="MM/DD/YY" editmask.mask="MM/DD/YY" editmask.focusrectangle=no  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=1 alignment="0" tabsequence=10 border="5" color="33554687" x="14" y="12" height="53" width="631" format="[general]"  name=account_code  tag="The code that identifies this account" edit.name="acct_dddw" dddw.name=dddw_acct_choice dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=5 alignment="0" tabsequence=20 border="5" color="33554687" x="659" y="12" height="53" width="334" format="[general]"  name=frequency  tag="A frequency of payment: 1/month, bi-monthly, etc." ddlb.limit=1 ddlb.allowedit=no ddlb.case=any  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=8 alignment="0" tabsequence=30 border="5" color="33554687" x="1006" y="12" height="53" width="709" format="[general]"  name=description  tag="A description of the item or activity" dddw.name=dddw_payees dddw.displaycolumn=code_display dddw.datacolumn=code_display dddw.percentwidth=100 dddw.lines=0 dddw.limit=50 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=9 alignment="1" tabsequence=40 border="5" color="33554687" x="1729" y="12" height="53" width="311" format="$###,###.00"  name=trans_amount  tag="The amount of the payment." edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=11 alignment="0" tabsequence=50 border="5" color="33554687" x="2058" y="12" height="53" width="403" format="[general]"  name=post_type edit.name="type_ddlb" ddlb.limit=0 ddlb.allowedit=no ddlb.case=any ddlb.vscrollbar=yes ddlb.useasborder=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=detail alignment="2" text="WeekDay
+ to Pay"border="0" color="33554687" x="46" y="104" height="153" width="458"  name=pay_date_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="0" text="1st"border="0" color="33554687" x="540" y="108" height="53" width="74"  name=first visible="1~tIf (frequency='W',0, If (frequency='M',0, If (frequency='Y',0, 1) ) )"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="0" text="2nd"border="0" color="33554687" x="531" y="192" height="53" width="87"  name=second visible="1~tIf (frequency='W',0, If (frequency='M',0, If (frequency='Y',0, 1) ) )"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=6 alignment="0" tabsequence=80 border="5" color="33554687" x="659" y="108" height="61" width="174" format="[general]"  name=pay_date1 editmask.mask="##/##" editmask.focusrectangle=no  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=7 alignment="0" tabsequence=90 border="5" color="33554687" x="659" y="192" height="61" width="174" format="[general]"  name=pay_date2 visible="1~tIf (frequency='W',0, If (frequency='M',0, If (frequency='Y',0, 1) ) )" editmask.mask="##/##"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=detail alignment="2" text="Last Posting Date:"border="0" color="33554687" x="60" y="292" height="53" width="398"  name=last_posting_date_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="2" text="Exp Category 1:"border="0" color="33554687" x="60" y="380" height="53" width="398"  name=exp_category1_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="2" text="Exp Category 2:"border="0" color="33554687" x="60" y="480" height="53" width="398"  name=exp_category2_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=2 alignment="0" tabsequence=100 border="5" color="33554687" x="535" y="388" height="53" width="732" format="[general]"  name=exp_category1  tag="A major category of expense" edit.name="exp1_dddw" dddw.name=dddw_exp_cat1 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+column(band=detail id=3 alignment="0" tabsequence=110 border="5" color="33554687" x="535" y="488" height="53" width="732" format="[general]"  name=exp_category2  tag="A sub-category of expense" edit.name="exp2_dddw" dddw.name=dddw_exp_cat2 dddw.displaycolumn=code_display dddw.datacolumn=code_value dddw.percentwidth=100 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=yes dddw.case=any dddw.vscrollbar=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )
+text(band=detail alignment="2" text="Memo"border="0" color="33554687" x="1326" y="108" height="53" width="759"  name=memo_fld_t  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="0" text="Exempt"border="0" color="33554687" x="2245" y="220" height="53" width="161"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=12 alignment="2" tabsequence=60 border="0" color="33554687" x="2158" y="172" height="53" width="339" format="[general]"  name=tax_exempt checkbox.text="Tax" checkbox.on="Y" checkbox.off="N" checkbox.scale=no checkbox.threed=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+text(band=detail alignment="2" text="# Days
+Prior/Post
+Notification"border="0" color="33554687" x="2135" y="324" height="157" width="307"  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="82889382" )
+column(band=detail id=10 alignment="0" tabsequence=120 border="5" color="33554432" x="1322" y="172" height="373" width="759" format="[general]"  name=memo_fld height.autosize=yes edit.limit=40 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1090519039" )
+column(band=detail id=13 alignment="0" tabsequence=70 border="5" color="33554687" x="2172" y="492" height="53" width="247" format="[general]"  name=notification_days edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1086381248" )

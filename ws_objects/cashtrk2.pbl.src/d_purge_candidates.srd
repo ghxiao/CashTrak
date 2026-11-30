@@ -1,0 +1,59 @@
+﻿$PBExportHeader$d_purge_candidates.srd
+$PBExportComments$Display candidates for purging to history
+release 5;
+datawindow(units=0 timer_interval=0 color=1073807359 processing=1 print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 97 print.margin.bottom = 97 print.paper.source = 0 print.paper.size = 0 print.prompt=no print.buttons=no print.preview.buttons=no grid.lines=0 grid.columnmove=no selected.mouse=no )
+header(height=116 color="536870912" )
+summary(height=0 color="536870912" )
+footer(height=0 color="536870912" )
+detail(height=56 color="553648127" )
+table(column=(type=char(6) update=yes updatewhereclause=yes key=yes name=account_code dbname="check_detail.account_code" initial="null" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=balance_type dbname="check_detail.balance_type" initial="N" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category1 dbname="check_detail.exp_category1" initial="X" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=exp_category2 dbname="check_detail.exp_category2" initial="XX" )
+ column=(type=date update=yes updatewhereclause=yes key=yes name=posting_date dbname="check_detail.posting_date" initial="today" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=check_number dbname="check_detail.check_number" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=trans_number dbname="check_detail.trans_number" )
+ column=(type=char(50) update=yes updatewhereclause=yes key=yes name=description dbname="check_detail.description" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes key=yes name=trans_amount dbname="check_detail.trans_amount" initial="0" )
+ column=(type=decimal(2) update=yes updatewhereclause=yes name=exp_amount dbname="check_detail.exp_amount" initial="0" )
+ column=(type=char(40) update=yes updatewhereclause=yes name=memo_fld dbname="check_detail.memo_fld" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=post_type dbname="check_detail.post_type" initial="C" values="Check	C/Deposit	D/Withdrawal	W/Payment	P/" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=tax_exempt dbname="check_detail.tax_exempt" initial="N" )
+ column=(type=long updatewhereclause=yes name=delete_code dbname="check_detail.0" )
+ retrieve="SELECT	check_detail.account_code, 
+			check_detail.balance_type, 
+			check_detail.exp_category1, 
+			check_detail.exp_category2, 
+			check_detail.posting_date, 
+			check_detail.check_number, 
+			check_detail.trans_number, 
+			check_detail.description, 
+			check_detail.trans_amount, 
+			check_detail.exp_amount, 
+			check_detail.memo_fld, 
+			check_detail.post_type, 
+			check_detail.tax_exempt, 
+			0 
+FROM 		check_detail 
+WHERE 	( check_detail.balance_type = 'Y' ) 
+AND 		( check_detail.posting_date <= :purge_date ) 
+AND 		( check_detail.account_code = :sel_acct ) " update="check_detail" updatewhere=0 updatekeyinplace=no arguments=(("purge_date", date),("sel_acct", string)) )
+text(band=header alignment="2" text="Posting
+ Date"border="0" color="33554687" x="9" y="8" height="104" width="325"  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Check
+Number"border="0" color="33554687" x="343" y="8" height="104" width="206"  name=check_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Trans.
+Number"border="0" color="33554687" x="558" y="8" height="104" width="206"  name=trans_number_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Description"border="0" color="33554687" x="773" y="60" height="52" width="878"  name=description_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Amount"border="0" color="33554687" x="1659" y="60" height="52" width="329"  name=trans_amount_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Memo"border="0" color="33554687" x="1998" y="60" height="52" width="425"  name=memo_fld_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+text(band=header alignment="2" text="Tax
+Exempt"border="0" color="33554687" x="2432" y="8" height="104" width="201"  name=tax_exempt_t  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=5 alignment="2" tabsequence=32766 border="0" color="33554687" x="9" y="4" height="48" width="325" format="[general]"  name=posting_date edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=6 alignment="2" tabsequence=32766 border="0" color="33554687" x="343" y="4" height="48" width="206" format="[general]"  name=check_number  tag="The check number of the item" edit.limit=5 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=7 alignment="2" tabsequence=32766 border="0" color="33554687" x="558" y="4" height="48" width="206" format="[general]"  name=trans_number  tag="A transaction number for the item." edit.limit=5 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=8 alignment="0" tabsequence=32766 border="0" color="33554687" x="773" y="4" height="48" width="878" format="[general]"  name=description  tag="A description of the item or activity." edit.limit=50 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=9 alignment="1" tabsequence=32766 border="0" color="33554687" x="1659" y="4" height="48" width="329" format="$###,##0.00;[RED]($###,##0.00);zero;null"  name=trans_amount  tag="The amount of the transaction" edit.limit=0 edit.case=any edit.autoselect=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=11 alignment="0" tabsequence=32766 border="0" color="33554687" x="1998" y="4" height="48" width="425" format="[general]"  name=memo_fld  tag="Memo text associated with the item or activity." edit.limit=40 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+column(band=detail id=13 alignment="2" tabsequence=32766 border="0" color="33554687" x="2432" y="4" height="48" width="201" format="[general]"  name=tax_exempt  tag="A code to determine if the expense is Tax-Deductible" edit.limit=1 edit.case=upper edit.focusrectangle=no edit.autoselect=no  font.face="MS Sans Serif" font.height="-8" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="2" background.color="1073807359" )
+htmltable(border="1" cellpadding="0" cellspacing="0" generatecss="no" nowrap="yes")
