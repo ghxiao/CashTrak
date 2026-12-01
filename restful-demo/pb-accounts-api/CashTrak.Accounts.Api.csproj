@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PowerBuilderDataStoreDir Condition="'$(PowerBuilderDataStoreDir)' == ''">$(MSBuildProgramFiles32)\Appeon\PowerBuilder 25.0\DotNetDataStore</PowerBuilderDataStoreDir>
+  </PropertyGroup>
+  <Target Name="CheckPowerBuilderDataStore" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(PowerBuilderDataStoreDir)\DWNet.Data.dll')" Text="Install PowerBuilder 2025 R2 .NET DataStore or set PowerBuilderDataStoreDir to its installation directory." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="DWNet.Data" HintPath="$(PowerBuilderDataStoreDir)\DWNet.Data.dll" />
+    <Reference Include="SnapObjects.Data" HintPath="$(PowerBuilderDataStoreDir)\SnapObjects.Data.dll" />
+    <Reference Include="SnapObjects.Data.PostgreSql" HintPath="$(PowerBuilderDataStoreDir)\SnapObjects.Data.PostgreSql.dll" />
+    <Reference Include="Npgsql" HintPath="$(PowerBuilderDataStoreDir)\Npgsql.dll" />
+    <Reference Include="Antlr4.Runtime.Standard" HintPath="$(PowerBuilderDataStoreDir)\Antlr4.Runtime.Standard.dll" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(PowerBuilderDataStoreDir)\Newtonsoft.Json.dll" />
+    <Reference Include="Utf8Json" HintPath="$(PowerBuilderDataStoreDir)\Utf8Json.dll" />
+  </ItemGroup>
+</Project>
