@@ -17,3 +17,13 @@ dotnet run --project .\CashTrak.Accounts.Api.csproj
 启动后打开 [账户总览](http://127.0.0.1:8766/)，可查看余额汇总并筛选或搜索账户。网页通过同一服务的 /api/accounts 加载数据。
 
 也可在另一终端运行 `Invoke-RestMethod http://127.0.0.1:8766/api/accounts`。每条记录包含 `account_code`、`account_name`、`book_balance` 和 `account_group`。按 Ctrl+C 停止服务。
+
+## 流水与历史记录
+
+点选总览中的账户名称可打开对应的账户流水，也可通过顶部导航打开历史记录。流水和历史记录支持按日期、摘要和编号筛选，点交易摘要可查看详情。总览按账户类别展示最近交易。
+
+新增的只读接口使用 PowerBuilder DataWindow 转换生成的模型。
+
+- GET /api/accounts/{code}/statement 读取账户流水
+- GET /api/transactions/recent?scope=ALL 读取最近交易，scope 支持 ALL、CASH、CC、LO
+- GET /api/transactions/history 读取历史交易

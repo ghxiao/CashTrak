@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>账户流水 · CashTrak</title>
+  <link rel="stylesheet" href="/cashtrak.css">
+  <script type="module" src="/transactions.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="logo" aria-hidden="true">▥</span> CashTrak</div>
+      <nav aria-label="页面导航"><a href="/">账户总览</a><a id="statement-nav" href="/transactions.html">账户流水</a><a id="history-nav" href="/transactions.html?view=history">历史记录</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <div><h1 id="title">账户流水</h1><p id="status" role="status">正在加载账户…</p></div>
+      <button id="refresh" class="refresh" type="button" disabled>刷新数据</button>
+    </div>
+    <section class="list" aria-labelledby="transaction-title">
+      <header class="list-heading">
+        <div><h2 id="transaction-title">交易明细</h2><p id="results" role="status">正在加载…</p></div>
+        <div class="filters">
+          <label>账户<select id="account" disabled></select></label>
+          <label>开始日期<input id="from" type="date"></label>
+          <label>结束日期<input id="to" type="date"></label>
+          <label>搜索交易<input id="search" type="search" placeholder="摘要或编号"></label>
+        </div>
+      </header>
+      <div class="table-scroll">
+        <table class="transaction-table">
+          <thead><tr>
+            <th scope="col">入账日期</th><th scope="col">摘要</th><th scope="col">交易编号</th>
+            <th scope="col" class="statement-only">核对</th><th scope="col" class="money-col">金额（USD）</th>
+            <th scope="col" class="statement-only money-col">账面余额（USD）</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" aria-label="交易分页">
+        <button id="previous" class="refresh" type="button" disabled>上一页</button>
+        <span id="page"></span>
+        <button id="next" class="refresh" type="button" disabled>下一页</button>
+      </div>
+    </section>
+    <dialog id="detail" class="detail" aria-labelledby="detail-title">
+      <form method="dialog">
+        <header><div><h2 id="detail-title">交易详情</h2><p id="detail-account"></p></div><button class="refresh">关闭</button></header>
+        <dl id="detail-fields"></dl>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

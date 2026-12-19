@@ -35,6 +35,91 @@ app.MapGet("/api/accounts", (HttpContext http) =>
     }).ToArray();
 });
 
+app.MapGet("/api/accounts/{code}/statement", (string code, HttpContext http) =>
+{
+    if (string.IsNullOrWhiteSpace(code) || code.Length > 6)
+    {
+        return Results.BadRequest();
+    }
+
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var statement = new DataStore<D_Statement>(context);
+    statement.Retrieve(code);
+
+    decimal? runningBalance = null;
+    decimal? clearedBalance = null;
+    var rows = statement.Select(transaction =>
+    {
+        runningBalance = (runningBalance ?? transaction.Start_Balance ?? 0) + (transaction.Trans_Amount ?? 0);
+        clearedBalance = (clearedBalance ?? transaction.Start_Balance ?? 0) +
+            (transaction.Balance_Type == "Y" ? transaction.Trans_Amount ?? 0 : 0);
+
+        return new
+        {
+            account_code = transaction.Account_Code.Trim(),
+            posting_date = transaction.Posting_Date,
+            check_number = transaction.Check_Number?.Trim(),
+            trans_number = transaction.Trans_Number?.Trim(),
+            description = transaction.Description?.Trim(),
+            trans_amount = transaction.Trans_Amount,
+            running_balance = runningBalance,
+            cleared_balance = clearedBalance,
+            cleared = transaction.Balance_Type == "Y",
+            post_type = transaction.Post_Type,
+            memo = transaction.Memo_Fld?.Trim(),
+            tax_exempt = transaction.Tax_Exempt == "Y",
+            exp_category1 = transaction.Exp_Category1?.Trim(),
+            exp_category2 = transaction.Exp_Category2?.Trim()
+        };
+    }).ToArray();
+
+    return Results.Ok(rows);
+});
+
+app.MapGet("/api/transactions/recent", (string? scope, HttpContext http) =>
+{
+    scope ??= "ALL";
+    if (scope is not ("ALL" or "CASH" or "CC" or "LO"))
+    {
+        return Results.BadRequest();
+    }
+
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var recent = new DataStore<D_Demo_Recent>(context);
+    recent.Retrieve(scope);
+
+    return Results.Ok(recent.Select(transaction => new
+    {
+        account_code = transaction.Account_Code.Trim(),
+        account_name = transaction.Account_Name,
+        posting_date = transaction.Posting_Date,
+        description = transaction.Description,
+        trans_amount = transaction.Trans_Amount
+    }).ToArray());
+});
+
+app.MapGet("/api/transactions/history", (HttpContext http) =>
+{
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var history = new DataStore<D_History>(context);
+    history.Retrieve();
+
+    return history.Select(transaction => new
+    {
+        account_code = transaction.Account_Code.Trim(),
+        posting_date = transaction.Posting_Date,
+        check_number = transaction.Check_Number?.Trim(),
+        trans_number = transaction.Trans_Number?.Trim(),
+        description = transaction.Description?.Trim(),
+        trans_amount = transaction.Trans_Amount,
+        exp_category1 = transaction.Exp_Category1?.Trim(),
+        exp_category2 = transaction.Exp_Category2?.Trim()
+    }).ToArray();
+});
+
 app.Run();
 
 static string ReadDotEnvConnectionString(string contentRoot)
