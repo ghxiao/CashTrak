@@ -120,6 +120,64 @@ app.MapGet("/api/transactions/history", (HttpContext http) =>
     }).ToArray();
 });
 
+app.MapGet("/api/budgets", (HttpContext http) =>
+{
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var budgets = new DataStore<D_Budget_Maint>(context);
+    budgets.Retrieve();
+    return budgets.Select(row => new
+    {
+        year = row.Year,
+        month = row.Month,
+        exp_category1 = row.Exp_Category1?.Trim(),
+        exp_category2 = row.Exp_Category2?.Trim(),
+        month_budget = row.Month_Budget
+    }).ToArray();
+});
+
+app.MapGet("/api/recurring", (HttpContext http) =>
+{
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var activities = new DataStore<D_Recurring_Activity>(context);
+    activities.Retrieve();
+    return activities.Select(row => new
+    {
+        account_code = row.Account_Code?.Trim(),
+        description = row.Description?.Trim(),
+        frequency = row.Frequency?.Trim(),
+        pay_date1 = row.Pay_Date1?.Trim(),
+        pay_date2 = row.Pay_Date2?.Trim(),
+        last_posting_date = row.Last_Posting_Date,
+        trans_amount = row.Trans_Amount,
+        notification_days = row.Notification_Days,
+        post_type = row.Post_Type?.Trim(),
+        memo = row.Memo_Fld?.Trim(),
+        exp_category1 = row.Exp_Category1?.Trim(),
+        exp_category2 = row.Exp_Category2?.Trim(),
+        tax_exempt = row.Tax_Exempt == "Y"
+    }).ToArray();
+});
+
+app.MapGet("/api/codes/{category}", (string category, HttpContext http) =>
+{
+    if (category is not ("EXP1" or "EXP2" or "NAME"))
+    {
+        return Results.BadRequest();
+    }
+
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var codes = new DataStore<D_Code_Table_Maint>(context);
+    codes.Retrieve(category);
+    return Results.Ok(codes.Select(row => new
+    {
+        code = row.Code_Value?.Trim(),
+        name = row.Code_Display?.Trim()
+    }).ToArray());
+});
+
 app.Run();
 
 static string ReadDotEnvConnectionString(string contentRoot)

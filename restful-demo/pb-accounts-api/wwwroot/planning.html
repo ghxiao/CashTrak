@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收支计划 · CashTrak</title>
+  <link rel="stylesheet" href="/cashtrak.css?v=planning">
+  <script type="module" src="/planning.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="logo" aria-hidden="true">▥</span> CashTrak</div>
+      <nav aria-label="页面导航"><a href="/">账户总览</a><a href="/transactions.html">账户流水</a><a href="/transactions.html?view=history">历史记录</a><a id="nav-budget" href="/planning.html">支出预算</a><a id="nav-recurring" href="/planning.html?view=recurring">周期交易</a><a id="nav-codes" href="/planning.html?view=codes">分类代码</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <div><h1 id="title"></h1><p id="status" role="status">正在加载…</p></div>
+      <button id="refresh" class="refresh" type="button" disabled>刷新数据</button>
+    </div>
+    <section id="chart" class="card budget-chart" hidden>
+      <h2>全年预算分布（USD）</h2>
+      <div id="months"></div>
+    </section>
+    <section class="list">
+      <header class="list-heading">
+        <div><h2 id="heading"></h2><p id="results" role="status"></p></div>
+        <div class="filters">
+          <label hidden id="year-label">预算年度<select id="year"></select></label>
+          <label><span id="filter-label"></span><select id="filter"></select></label>
+          <label>搜索<input id="search" type="search"></label>
+        </div>
+      </header>
+      <div class="table-scroll">
+        <table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+    <dialog id="detail" class="detail" aria-labelledby="detail-title">
+      <form method="dialog">
+        <header><h2 id="detail-title"></h2><button class="refresh">关闭</button></header>
+        <dl id="fields"></dl>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

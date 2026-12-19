@@ -27,3 +27,15 @@ dotnet run --project .\CashTrak.Accounts.Api.csproj
 - GET /api/accounts/{code}/statement 读取账户流水
 - GET /api/transactions/recent?scope=ALL 读取最近交易，scope 支持 ALL、CASH、CC、LO
 - GET /api/transactions/history 读取历史交易
+
+## 预算、周期交易与分类代码
+
+这三个页面均为只读。预算按年度汇总每月金额，点击月份筛选明细，再次点击恢复全年。周期交易可查看计划日期、提醒和备注，不执行入账。分类代码支持按类别及名称检索。
+
+| 页面 | GET 接口 | PB DataWindow |
+| --- | --- | --- |
+| [支出预算](http://127.0.0.1:8766/planning.html) | /api/budgets | d_budget_maint |
+| [周期交易](http://127.0.0.1:8766/planning.html?view=recurring) | /api/recurring | d_recurring_activity |
+| [分类代码](http://127.0.0.1:8766/planning.html?view=codes) | /api/codes/{category} | d_code_table_maint |
+
+类别参数支持 EXP1、EXP2、NAME。预算和周期交易使用前两类解析支出分类。数据库账号还需要对 check_history、check_budget、check_recurring 的读取权限。
