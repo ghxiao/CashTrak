@@ -1,5 +1,6 @@
 # Local connection and launch settings
 /cashtrak.ini
+/cashtrak-demo.ini
 /cashtrak.bat
 /pbodb60.ini
 /test.sql
@@ -31,6 +32,7 @@ Thumbs.db
 # PowerBuilder solution generated files
 /.pb/
 /build/
+/final/
 /_BackupFiles/
 /_UpgradeFiles/
 *.pra

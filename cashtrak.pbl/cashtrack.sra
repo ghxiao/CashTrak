@@ -14,7 +14,7 @@ string gs_inifile
 end variables
 
 global type cashtrack from application
- integer highdpimode = 0
+ integer highdpimode = 4
 string appruntimeversion = "25.1.0.6464"
 end type
 global cashtrack cashtrack
@@ -39,7 +39,7 @@ End If
 CHOOSE CASE luo_env.OsType
 
   CASE Windows!, WindowsNT!
-     gs_inifile = "cashtrak.ini"
+     gs_inifile = "cashtrak-demo.ini"
 
   CASE Sol2!, Aix!, Hpux!
      gs_inifile = ".cashtrak.ini"
@@ -54,67 +54,33 @@ CHOOSE CASE luo_env.OsType
 END CHOOSE
 end subroutine
 
-event open;int li_rc
-string ls_inifile
-s_sqlca_info lstr_SQLCA_info
- 
-SetPointer ( HourGlass! )
+event open;string ls_database
 
-dwMessageTitle = "CashTRACK Error"
-
-/*  Determine if this is the first time running this 
-	 application  If so, then prompt to setup an INI file  */
-of_GetAppIni ( ) 
-
-If	Not FileExists ( gs_inifile ) Then
-	li_rc = MessageBox ( "Cannot Find Initialization File", &
-		"Do you wish to perform Setup now?", Question!, YesNo!)
-	If	li_rc = 1 Then
-		/*  Set defaults  */
-		gstr_name_address.check_background		= Long ( "16777175" ) 
-		gstr_name_address.deposit_background	= Long ( "15921906" ) 
-		gstr_name_address.withdraw_background	= Long ( "15269887" )
-		gstr_name_address.payment_background	= Long ( "15925234" )
-
-		/*  INI Setup Dialog  */
-		Open ( w_initialization )
-
-	Else
-		Return
-	End If 
-End If
-
+ApplyTheme("Flat Design Dark (HighDPI)")
+dwMessageTitle = "CashTrak 演示"
+of_getappini()
 gi_first_time = 0
+IF NOT FileExists(gs_inifile) THEN
+    MessageBox("CashTrak 演示", "缺少 cashtrak-demo.ini。请配置独立的演示数据库。", StopSign!)
+    RETURN
+END IF
+IF NOT f_process_ini() THEN RETURN
 
-/*  Process the existing INI file  */
-If	f_Process_Ini ( ) Then 
-		
-	/*  Connect to the database  */
-	If SQLCA.DbHandle ( ) = 0 Then 
-		CONNECT using SQLCA ;
-	End If 
+CONNECT USING SQLCA;
+IF SQLCA.SqlCode <> 0 THEN
+    MessageBox("演示数据库连接失败", SQLCA.SqlErrText, StopSign!)
+    RETURN
+END IF
 
-	/*  If the connection fails, give the user a
-	    chance to enter proper connection information  */
-	DO UNTIL SQLCA.SqlCode = 0
+SELECT datname INTO :ls_database FROM pg_catalog.pg_database
+    WHERE datname = current_database() USING SQLCA;
+IF SQLCA.SqlCode <> 0 OR IsNull(ls_database) OR ls_database <> "cashtrak_ui_demo" THEN
+    MessageBox("CashTrak 演示", "此演示只允许连接 cashtrak_ui_demo。", StopSign!)
+    DISCONNECT USING SQLCA;
+    RETURN
+END IF
 
-		If	SQLCA.SqlCode <> 0 Then
-			MessageBox ( "Connect Error", SQLCA.SqlErrText, Information!, Ok! )
-			li_rc = MessageBox ( "Database connection unavailable", "Select 'Ok' to try " + &
-				"connecting again~nor 'Cancel' to exit the application", Information!, OkCancel!)
-			If li_rc = 1 Then  
-				Open ( w_initialization ) 
-			Else 
-				Halt Close 
-			End If
-		End If 
-
-	LOOP
-
-	/*  Connection was successful, open the MDI Frame  */
-	Open ( w_acct_mgr_frame ) 
-	
-End If
+Open(w_acct_mgr_frame)
 end event
 
 event close;/*  Close the database connection  */

@@ -18,7 +18,7 @@ int Y=612
 int Width=2080
 int Height=1020
 boolean TitleBar=true
-string Title="打开账户"
+string Title="选择账户"
 long BackColor=79416533
 event ct_postopen ( )
 cb_cancel cb_cancel
@@ -29,8 +29,6 @@ end type
 global w_account_choice w_account_choice
 
 type variables
-int ii_x=1
-
 /*  Datastore holds account definitions  */
 datastore ids_accts
 
@@ -39,7 +37,6 @@ CONSTANT int II_DESELECTED = 1
 end variables
 
 forward prototypes
-public function w_statement wf_find_open_sheet (string as_acct_choice)
 public function long of_buildtree ()
 public function integer of_openacct (string as_choice)
 end prototypes
@@ -48,31 +45,6 @@ event ct_postopen;/*  If this event is received, then an error
 	 occured during window open  */
 Close ( This ) 
 end event
-
-public function w_statement wf_find_open_sheet (string as_acct_choice);/*  This function will determine if a statement sheet for this account
-    is already open.  If so, then return a reference to the open 
-    sheet.  This prevents opening multiple instances of the same
-    account, but allowing multiple instances of the class.  */
-int li_array_size
-w_statement lw_statement
-
-/*  Determine the number of open statement sheets  */
-li_array_size = UpperBound ( w_acct_mgr_frame.istr_acct_statements ) 
-
-/*  Search for a statement sheet for the current account  */
-FOR ii_x = 1 to li_array_size
-	If	w_acct_mgr_frame.istr_acct_statements[ii_x].acct_type = as_acct_choice Then
-		/*  The current account is already open  */
-		lw_statement = w_acct_mgr_frame.istr_acct_statements[ii_x].acct_window
-		ii_x = 9999
-	Else 
-		/*  The current account is not already open  */
-		SetNull ( lw_statement ) 
-	End If 
-NEXT 
-
-Return lw_statement
-end function
 
 public function long of_buildtree ();int li_picture
 long ll_i, ll_rows, ll_type
@@ -127,43 +99,17 @@ NEXT
 Return ll_rows
 end function
 
-public function integer of_openacct (string as_choice);/*  Get a reference to the statement window, if 
-	    this account is already open  */
-w_acct_mgr_frame.iw_statement = wf_find_open_sheet ( as_choice ) 
-
-/*  If this account is already open, then activate the sheet and close this  */
-If	IsValid ( w_acct_mgr_frame.iw_statement ) Then 
-	w_acct_mgr_frame.iw_statement.BringToTop = TRUE 
-Else
-	/*  Set up the information in the array of statement windows  */
-	w_acct_mgr_frame.istr_acct_statements[ii_x].acct_type = as_choice
-
-	CHOOSE CASE Left ( as_choice, 2 ) 
-		CASE "CH"			// CHECKING
-			as_choice = as_choice + "~tChecking Account"
-		CASE "SA"			// SAVINGS
-			as_choice = as_choice + "~tSavings Account"
-		CASE "CC"			// CREDIT CARD
-			as_choice = as_choice + "~tCredit Card"
-		CASE "LO"			// LOAN
-			as_choice = as_choice + "~tLoan Account"
-	END CHOOSE
-
-	/*  Open a specific instance of this account statement  */
-	OpenSheetWithParm ( w_acct_mgr_frame.istr_acct_statements[ii_x].acct_window, &
-		as_choice,  "w_statement",  &
-		w_acct_mgr_frame, 0, Original!)
-
-	/*  Set this window as the current statement and close this  */
-	w_acct_mgr_frame.iw_statement = w_acct_mgr_frame.istr_acct_statements[ii_x].acct_window
-End If 
-
-Return 1
+public function integer of_openacct (string as_choice);
+RETURN w_acct_mgr_frame.of_open_account(as_choice)
 end function
 
-event open;call super::open;string ls_acctarg, ls_accttype
+event open;string ls_acctarg, ls_accttype
 long ll_rc
  
+/*  Keep the response window over the CashTrak frame.  */
+this.Move(w_acct_mgr_frame.X + (w_acct_mgr_frame.Width - this.Width) / 2, &
+    w_acct_mgr_frame.Y + (w_acct_mgr_frame.Height - this.Height) / 2)
+
 /*  Get the arguments passed from the Menu Choice  */
 ls_acctarg = Trim ( Left ( Message.StringParm, 2 ) )
 ls_accttype = Mid ( Message.StringParm, 4 ) 
@@ -294,9 +240,9 @@ string PictureName[]={"FormatDollar!",&
 "Custom058!",&
 "Custom092!"}
 long PictureMaskColor=12632256
-string StatePictureName[]={"blank.bmp",&
-"chkmark.bmp"}
-long StatePictureMaskColor=12632256
+string StatePictureName[]={"ui\icons\account-unchecked.bmp",&
+"ui\icons\account-checked.bmp"}
+long StatePictureMaskColor=16711935
 long TextColor=33554432
 int TextSize=-8
 int Weight=400

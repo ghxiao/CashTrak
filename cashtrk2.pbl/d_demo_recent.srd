@@ -1,0 +1,34 @@
+﻿//objectcomments Recent transactions filtered by account type
+release 25;
+datawindow(units=0 color=3813160 processing=0 print.documentname="")
+header(height=213 color="3352867")
+summary(height=0 color="3813160")
+footer(height=0 color="3813160")
+detail(height=112 color="3813160")
+table(column=(type=date name=posting_date dbname="posting_date")
+ column=(type=char(80) name=description dbname="description")
+ column=(type=decimal(2) name=trans_amount dbname="trans_amount")
+ column=(type=char(80) name=account_name dbname="account_name")
+ column=(type=char(6) name=account_code dbname="account_code")
+ retrieve="SELECT t.posting_date,
+ CAST(CASE WHEN t.post_type='D' THEN '存款' WHEN t.post_type='W' THEN '取款' ELSE COALESCE(NULLIF(TRIM(t.description), ''), '交易') END AS varchar(80)) AS description,
+ t.trans_amount, CAST(c.code_display AS varchar(80)) AS account_name, t.account_code
+ FROM check_detail t JOIN check_codes c ON c.code_value = t.account_code
+ WHERE c.code_category = 'ACCT' AND (
+     :account_scope = 'ALL'
+     OR (:account_scope = 'CASH' AND LEFT(c.code_value, 2) IN ('CH','SA'))
+     OR (:account_scope IN ('CC','LO') AND LEFT(c.code_value, 2) = :account_scope)
+ )
+ ORDER BY t.posting_date DESC, t.account_code, t.check_number, t.trans_number, t.description, t.trans_amount
+ LIMIT 8" arguments=(("account_scope", string)) )
+text(band=header alignment="0" text="日期" border="0" color="13285544" x="40" y="132" height="72" width="270" name=posting_date_t font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=1 alignment="0" tabsequence=32766 border="0" color="16249067" x="40" y="17" height="74" width="270" format="yyyy-mm-dd" name=posting_date edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+text(band=header alignment="0" text="摘要" border="0" color="13285544" x="338" y="132" height="72" width="610" name=description_t font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=2 alignment="0" tabsequence=32766 border="0" color="16249067" x="338" y="17" height="74" width="610" format="[general]" name=description edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+text(band=header alignment="1" text="金额" border="0" color="13285544" x="976" y="132" height="72" width="420" name=trans_amount_t font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=3 alignment="1" tabsequence=32766 border="0" color="16249067" x="976" y="17" height="74" width="420" format="$#,##0.00;($#,##0.00);$0.00" name=trans_amount edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+text(band=header alignment="0" text="最近交易" border="0" color="16249067" x="55" y="22" height="102" width="710" name=panel_title font.height="-14" font.weight="700" font.face="Microsoft YaHei UI" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=header alignment="0" text="最近 8 笔" border="0" color="13285544" x="615" y="42" height="67" width="360" name=panel_hint font.height="-9" font.weight="400" font.face="Microsoft YaHei UI" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+line(band=detail x1="55" y1="111" x2="2698" y2="111" pen.style="0" pen.width="1" pen.color="5654074" name=row_rule background.mode="2" background.color="16777215" )
+text(band=header alignment="0" text="账户" border="0" color="13285544" x="950" y="132" height="72" width="610" name=account_name_t visible="0" font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=4 alignment="0" tabsequence=32766 border="0" color="16249067" x="950" y="17" height="74" width="610" format="[general]" name=account_name visible="0" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")

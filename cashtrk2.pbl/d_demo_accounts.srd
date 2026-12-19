@@ -1,0 +1,29 @@
+﻿//objectcomments Account list grouped by account type
+release 25;
+datawindow(units=0 color=3813160 processing=0 print.documentname="")
+header(height=213 color="3352867")
+summary(height=0 color="3813160")
+footer(height=0 color="3813160")
+detail(height=112 color="3813160")
+table(column=(type=char(6) name=account_code dbname="account_code")
+ column=(type=char(80) name=account_name dbname="account_name")
+ column=(type=decimal(2) name=book_balance dbname="book_balance")
+ column=(type=char(24) name=account_group dbname="account_group")
+ retrieve="SELECT c.code_value AS account_code, c.code_display AS account_name,
+ CAST(COALESCE(c.acct_balance, 0) + COALESCE(SUM(t.trans_amount), 0) AS numeric(17,2)) AS book_balance,
+ CAST(CASE LEFT(c.code_value, 2) WHEN 'CH' THEN '支票与储蓄' WHEN 'SA' THEN '支票与储蓄'
+     WHEN 'CC' THEN '信用卡' WHEN 'LO' THEN '贷款' ELSE '其他账户' END AS varchar(24)) AS account_group
+ FROM check_codes c LEFT JOIN check_detail t ON t.account_code = c.code_value
+ WHERE c.code_category = 'ACCT'
+ GROUP BY c.code_value, c.code_display, c.acct_balance
+ ORDER BY CASE LEFT(c.code_value, 2) WHEN 'CH' THEN 1 WHEN 'SA' THEN 1
+     WHEN 'CC' THEN 2 WHEN 'LO' THEN 3 ELSE 4 END, c.code_value")
+group(level=1 header.height=83 trailer.height=0 by=("account_group" ) header.color="3617844" trailer.color="3813160" )
+compute(band=header.1 alignment="0" expression="account_group" border="0" color="15383452" x="55" y="7" height="68" width="950" format="[general]" name=group_label font.face="Microsoft YaHei UI" font.height="-10" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=header alignment="0" text="账户" border="0" color="13285544" x="48" y="132" height="72" width="806" name=account_name_t font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=2 alignment="0" tabsequence=32766 border="0" color="16249067" x="48" y="17" height="74" width="806" format="[general]" name=account_name edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+text(band=header alignment="1" text="账面余额" border="0" color="13285544" x="880" y="132" height="72" width="430" name=book_balance_t font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+column(band=detail id=3 alignment="1" tabsequence=32766 border="0" color="16249067" x="880" y="17" height="74" width="430" format="$#,##0.00;($#,##0.00);$0.00" name=book_balance edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1")
+text(band=header alignment="0" text="全部账户" border="0" color="16249067" x="55" y="22" height="102" width="710" name=panel_title font.height="-14" font.weight="700" font.face="Microsoft YaHei UI" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=header alignment="0" text="点击账户查看流水" border="0" color="13285544" x="760" y="42" height="67" width="850" name=panel_hint font.height="-9" font.weight="400" font.face="Microsoft YaHei UI" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+line(band=detail x1="55" y1="111" x2="1698" y2="111" pen.style="0" pen.width="1" pen.color="5654074" name=row_rule background.mode="2" background.color="16777215" )

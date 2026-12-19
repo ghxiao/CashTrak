@@ -2,6 +2,10 @@
 forward
 global type w_statement from w_updateable_sheet_ancestor
 end type
+type cb_deposit from commandbutton within w_statement
+end type
+type st_title from statictext within w_statement
+end type
 end forward
 
 type ws_acct_detail from structure
@@ -17,9 +21,12 @@ int Width=2898
 int Height=1164
 boolean TitleBar=true
 string Title=""
-long BackColor=1090519039
+long BackColor=16316403
+boolean ToolBarVisible=false
 string Icon="DOCUMENT.ICO"
 event ct_resort ( )
+cb_deposit cb_deposit
+st_title st_title
 end type
 global w_statement w_statement
 
@@ -140,7 +147,7 @@ istr_check_detail.acct_code = Trim ( Left ( Message.StringParm, li_len ) )
     depending on account type  */
 If	Left ( istr_check_detail.acct_code, 3 ) = "CHK"	&
 Or	Left ( istr_check_detail.acct_code, 3 ) = "LOA" Then 
-	dw_1.SetFormat ( "trans_amount", "[RED]$###,##0.00;($###,##0.00);zero;null" )
+	dw_1.SetFormat ( "trans_amount", "$###,##0.00;($###,##0.00);zero;null" )
 	dw_print.SetFormat ( "trans_amount", "+$###,##0.00;$###,##0.00;zero;null" )
 End If 
 
@@ -155,6 +162,8 @@ Else
 	this.Title = lstr_detail.acct_name
 End If 
 
+st_title.Text = this.Title
+IF Left(istr_check_detail.acct_code, 2) = "CH" OR Left(istr_check_detail.acct_code, 2) = "SA" THEN cb_deposit.Show()
 ic_start_balance = lstr_detail.acct_balance
 
 /*  Put the account number in the statement datawindow  */
@@ -181,7 +190,10 @@ end event
 event resize;/*  Override the ancestor's resize script
     Resize the datawindow whenever the window's size changes  */
 dw_print.Resize ( this.WorkSpaceWidth  ( ), this.WorkSpaceHeight ( ) - dw_print.y)
-dw_1.Resize     ( this.WorkSpaceWidth  ( ), this.WorkSpaceHeight ( ) - dw_1.y)
+dw_1.Move(st_title.X, st_title.Y + st_title.Height + 24)
+dw_1.Resize(this.WorkSpaceWidth() - 160, this.WorkSpaceHeight() - dw_1.y - 26)
+cb_deposit.Move(this.WorkSpaceWidth() - 610, 49)
+st_title.Width = this.WorkSpaceWidth() - 795
 end event
 
 on close;call w_updateable_sheet_ancestor::close;/*  Call the function to remove this window
@@ -248,10 +260,18 @@ im_curr_menu.m_posting.PopMenu ( PointerX(), PointerY () )
 end event
 
 on w_statement.create
+int li_current
 call super::create
+this.cb_deposit=create cb_deposit
+this.st_title=create st_title
+li_current=UpperBound(this.Control)
+this.Control[li_current + 1]=this.cb_deposit
+this.Control[li_current + 2]=this.st_title
 end on
 
 on w_statement.destroy
+destroy(this.cb_deposit)
+destroy(this.st_title)
 call super::destroy
 end on
 
@@ -282,12 +302,13 @@ boolean VScrollBar=true
 end type
 
 type dw_1 from w_updateable_sheet_ancestor`dw_1 within w_statement
-int X=0
-int Y=4
+int X=80
+int Y=222
 int Width=2843
-int Height=960
+int Height=880
 string DataObject="d_statement"
 boolean Border=false
+boolean HScrollBar=true
 BorderStyle BorderStyle=StyleBox!
 end type
 
@@ -349,3 +370,32 @@ CHOOSE CASE dwo.Name
 END CHOOSE
 end event
 
+type cb_deposit from commandbutton within w_statement
+int X=2240
+int Y=49
+int Width=530
+int Height=96
+int TabOrder=8
+boolean Visible=false
+int TextSize=-11
+string FaceName="Microsoft YaHei UI"
+string Text="＋ 新增存款"
+end type
+
+event clicked;
+m_frame_menu lm_menu
+lm_menu = w_acct_mgr_frame.MenuID
+lm_menu.m_posting.m_deposits.TriggerEvent(Clicked!)
+end event
+
+type st_title from statictext within w_statement
+int X=80
+int Y=28
+int Width=2100
+int Height=170
+long BackColor=16316403
+long TextColor=3025172
+int TextSize=-22
+int Weight=700
+string FaceName="Microsoft YaHei UI"
+end type

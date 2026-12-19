@@ -53,6 +53,7 @@ End If
 
 /*  Enable / Disable the menu option  */
 im_curr_menu.m_posting.m_activitydue.enabled = lb_is_due
+w_acct_mgr_frame.Post Event ue_ribbon_context()
 end event
 
 event open;call w_updateable_sheet_ancestor::open;/*  Share the data with the datastore  */

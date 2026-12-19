@@ -1,0 +1,54 @@
+﻿//objectcomments Cash balance and 30-day cash flow
+release 25;
+datawindow(units=0 color=3813160 processing=0 print.documentname="")
+header(height=190 color="2434341")
+summary(height=0 color="3813160")
+footer(height=0 color="3813160")
+detail(height=476 color="2434341")
+table(column=(type=decimal(2) name=cash_in dbname="cash_in")
+ column=(type=decimal(2) name=cash_out dbname="cash_out")
+ column=(type=long name=in_count dbname="in_count")
+ column=(type=long name=out_count dbname="out_count")
+ retrieve="SELECT CAST(COALESCE(SUM(CASE WHEN t.trans_amount > 0 THEN t.trans_amount END), 0) AS numeric(19,2)) AS cash_in,
+ CAST(COALESCE(SUM(CASE WHEN t.trans_amount < 0 THEN -t.trans_amount END), 0) AS numeric(19,2)) AS cash_out,
+ CAST(COUNT(CASE WHEN t.trans_amount > 0 THEN 1 END) AS integer) AS in_count,
+ CAST(COUNT(CASE WHEN t.trans_amount < 0 THEN 1 END) AS integer) AS out_count
+ FROM (
+     SELECT account_code, trans_amount FROM check_detail
+       WHERE posting_date >= :period_start AND posting_date < :period_end
+     UNION ALL
+     SELECT account_code, trans_amount FROM check_history
+       WHERE posting_date >= :period_start AND posting_date < :period_end
+ ) t JOIN check_codes c ON c.code_value = t.account_code
+ WHERE c.code_category = 'ACCT' AND LEFT(c.code_value, 2) IN ('CH','SA')" arguments=(("period_start", date),("period_end", date)) )
+text(band=header alignment="0" text="账户总览" border="0" color="16249067" x="1" y="7" height="158" width="840" name=overview_title font.face="Microsoft YaHei UI" font.height="-22" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=header x="3832" y="36" width="708" height="104" ellipsewidth="48" ellipseheight="48" brush.hatch="6" brush.color="3549730" pen.style="0" pen.width="1" pen.color="5719610" background.mode="2" background.color="3549730" name=date_chip )
+text(band=header alignment="1" text="截至" border="0" color="13285544" x="3868" y="46" height="84" width="628" name=as_of font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="0" y="0" width="1890" height="472" ellipsewidth="68" ellipseheight="68" brush.hatch="6" brush.color="4468251" pen.style="0" pen.width="1" pen.color="8346429" background.mode="2" background.color="4468251" name=balance_panel )
+text(band=detail alignment="0" text="现金账户余额" border="0" color="13285544" x="109" y="35" height="79" width="1300" name=balance_label font.face="Microsoft YaHei UI" font.height="-11" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="USD —" border="0" color="16249067" x="101" y="112" height="156" width="2600" name=balance_value font.face="Segoe UI" font.height="-23" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="支票及储蓄账户" border="0" color="13285544" x="109" y="272" height="80" width="1770" name=balance_note font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="100" y="371" width="1690" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="11312718" pen.style="0" pen.width="1" pen.color="11312718" background.mode="2" background.color="11312718" name=balance_track )
+roundrectangle(band=detail x="100" y="371" width="1" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="16762251" pen.style="0" pen.width="1" pen.color="16762251" background.mode="2" background.color="16762251" visible="0" name=balance_fill )
+roundrectangle(band=detail x="1942" y="0" width="1273" height="372" ellipsewidth="68" ellipseheight="68" brush.hatch="6" brush.color="3549730" pen.style="0" pen.width="1" pen.color="5719610" background.mode="2" background.color="3549730" name=inflow_panel )
+text(band=detail alignment="0" text="流入" border="0" color="13285544" x="2032" y="35" height="79" width="1093" name=inflow_label font.face="Microsoft YaHei UI" font.height="-11" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="USD —" border="0" color="16249067" x="2032" y="112" height="156" width="1093" name=inflow_value font.face="Segoe UI" font.height="-19" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="—" border="0" color="13285544" x="2032" y="272" height="80" width="1093" name=inflow_note font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="2042" y="371" width="1073" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="5456695" pen.style="0" pen.width="1" pen.color="5456695" background.mode="2" background.color="5456695" name=inflow_track )
+roundrectangle(band=detail x="2042" y="371" width="1" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="10602356" pen.style="0" pen.width="1" pen.color="10602356" background.mode="2" background.color="10602356" visible="0" name=inflow_fill )
+roundrectangle(band=detail x="3267" y="0" width="1273" height="372" ellipsewidth="68" ellipseheight="68" brush.hatch="6" brush.color="3549730" pen.style="0" pen.width="1" pen.color="5719610" background.mode="2" background.color="3549730" name=outflow_panel )
+text(band=detail alignment="0" text="流出" border="0" color="13285544" x="3357" y="35" height="79" width="1093" name=outflow_label font.face="Microsoft YaHei UI" font.height="-11" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="USD —" border="0" color="16249067" x="3357" y="112" height="156" width="1093" name=outflow_value font.face="Segoe UI" font.height="-19" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="—" border="0" color="13285544" x="3357" y="272" height="80" width="1093" name=outflow_note font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="3367" y="371" width="1073" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="5456695" pen.style="0" pen.width="1" pen.color="5456695" background.mode="2" background.color="5456695" name=outflow_track )
+roundrectangle(band=detail x="3367" y="371" width="1" height="15" ellipsewidth="12" ellipseheight="12" brush.hatch="6" brush.color="9935593" pen.style="0" pen.width="1" pen.color="9935593" background.mode="2" background.color="9935593" visible="0" name=outflow_fill )
+text(band=detail alignment="0" text="" border="0" color="13285544" x="109" y="396" height="68" width="1770" name=balance_mix font.face="Microsoft YaHei UI" font.height="-9" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="1942" y="0" width="1273" height="472" ellipsewidth="68" ellipseheight="68" brush.hatch="6" brush.color="3549730" pen.style="0" pen.width="1" pen.color="5719610" background.mode="2" background.color="3549730" name=credit_panel )
+text(band=detail alignment="0" text="信用卡未还余额" border="0" color="13285544" x="2032" y="35" height="79" width="1093" name=credit_label font.face="Microsoft YaHei UI" font.height="-11" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="USD —" border="0" color="16249067" x="2032" y="112" height="156" width="1093" name=credit_value font.face="Segoe UI" font.height="-19" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="—" border="0" color="13285544" x="2032" y="272" height="80" width="1093" name=credit_note font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+roundrectangle(band=detail x="3267" y="0" width="1273" height="472" ellipsewidth="68" ellipseheight="68" brush.hatch="6" brush.color="3549730" pen.style="0" pen.width="1" pen.color="5719610" background.mode="2" background.color="3549730" name=loan_panel )
+text(band=detail alignment="0" text="贷款剩余余额" border="0" color="13285544" x="3357" y="35" height="79" width="1093" name=loan_label font.face="Microsoft YaHei UI" font.height="-11" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="USD —" border="0" color="16249067" x="3357" y="112" height="156" width="1093" name=loan_value font.face="Segoe UI" font.height="-19" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="—" border="0" color="13285544" x="3357" y="272" height="80" width="1093" name=loan_note font.face="Microsoft YaHei UI" font.height="-10" font.weight="400" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )
+text(band=detail alignment="0" text="近 30 天现金收支" border="0" color="16249067" x="1" y="506" height="86" width="1350" name=cashflow_title font.face="Microsoft YaHei UI" font.height="-13" font.weight="700" font.family="2" font.pitch="2" font.charset="1" background.mode="1" )

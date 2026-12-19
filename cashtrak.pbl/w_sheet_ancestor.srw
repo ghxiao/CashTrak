@@ -16,7 +16,7 @@ int Height=1593
 boolean TitleBar=true
 string Title="Untitled"
 long BackColor=67108864
-boolean ControlMenu=true
+boolean ControlMenu=false
 boolean MinBox=true
 boolean MaxBox=true
 boolean Resizable=true
@@ -68,7 +68,8 @@ dw_1.Resize ( this.WorkSpaceWidth  ( ) - dw_1.x - 20 , &
 end event
 
 event activate;/*  When the window is activated, enable menu options  */
-this.Event ct_menu_enable ( TRUE ) 
+this.Event ct_menu_enable ( TRUE )
+w_acct_mgr_frame.Post Event ue_ribbon_context()
 end event
 
 event deactivate;/*  When the window is deactivated, disable menu options  */
@@ -77,7 +78,8 @@ end event
 
 event close;/*  Send a message to the frame, if there are no open
     sheets, the frame needs to reset some menu options  */
-w_acct_mgr_frame.Post Event ct_resetmenu ( ) 
+w_acct_mgr_frame.Post Event ct_resetmenu ( )
+w_acct_mgr_frame.Post Event ue_ribbon_context()
 end event
 
 type dw_print from datawindow within w_sheet_ancestor

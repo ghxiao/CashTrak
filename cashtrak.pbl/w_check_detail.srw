@@ -2,6 +2,10 @@
 forward
 global type w_check_detail from w_updateable_sheet_ancestor
 end type
+type cb_save_deposit from commandbutton within w_check_detail
+end type
+type cb_close_deposit from commandbutton within w_check_detail
+end type
 end forward
 
 shared variables
@@ -16,6 +20,8 @@ boolean TitleBar=true
 string Title=""
 long BackColor=1090519039
 string Icon="NEWCHK.ICO"
+cb_save_deposit cb_save_deposit
+cb_close_deposit cb_close_deposit
 end type
 global w_check_detail w_check_detail
 
@@ -124,10 +130,18 @@ Return lw_acct_win
 end function
 
 on w_check_detail.create
+int li_current
 call w_updateable_sheet_ancestor::create
+this.cb_save_deposit=create cb_save_deposit
+this.cb_close_deposit=create cb_close_deposit
+li_current=UpperBound(this.Control)
+this.Control[li_current + 1]=this.cb_save_deposit
+this.Control[li_current + 2]=this.cb_close_deposit
 end on
 
 on w_check_detail.destroy
+destroy(this.cb_save_deposit)
+destroy(this.cb_close_deposit)
 call w_updateable_sheet_ancestor::destroy
 end on
 
@@ -179,7 +193,10 @@ CHOOSE CASE istr_check_info.post_type
 	CASE "D"												//  Deposit
 		this.icon = "deposit.ico"
 		dw_1.DataObject = "d_deposit_detail"
-		is_color = String ( gstr_name_address.deposit_background )
+		is_color = String(RGB(40, 47, 58))
+        this.BackColor = RGB(40, 47, 58)
+        cb_save_deposit.Show()
+        cb_close_deposit.Show()
 
 	CASE "W"												//  Withdrawal
 		this.icon = "withdraw.ico"
@@ -204,11 +221,20 @@ wf_change_colors ( )
 /*  Change the Name & Address on the form  */
 wf_modify_name ( ) 
 
+IF istr_check_info.post_type = "D" THEN
+    dw_1.Move(80, 58)
+    dw_1.Resize(this.WorkSpaceWidth() - 160, 945)
+END IF
 this.Post Event ct_postopen ( )  
 end event
 
 event resize;/*  Override ancestor resize script.
     Resize the datawindow whenever the window's size changes  */
+IF istr_check_info.post_type = "D" THEN
+    dw_1.Move(80, 58)
+    dw_1.Resize(this.WorkSpaceWidth() - 160, 945)
+    RETURN
+END IF
 dw_1.Resize ( this.WorkSpaceWidth  ( ), &
 		        this.WorkSpaceHeight ( ) - dw_1.y)
 end event
@@ -446,3 +472,36 @@ ElseIf sqldbcode = -194 Then
 End If
 end event
 
+type cb_save_deposit from commandbutton within w_check_detail
+int X=2050
+int Y=1038
+int Width=470
+int Height=96
+int TabOrder=8
+boolean Visible=false
+int TextSize=-11
+string FaceName="Microsoft YaHei UI"
+string Text="保存存款"
+end type
+
+event clicked;
+Parent.ib_changed = FALSE
+Parent.Event ct_update()
+IF Parent.ib_changed THEN Close(Parent)
+end event
+
+type cb_close_deposit from commandbutton within w_check_detail
+int X=2535
+int Y=1038
+int Width=300
+int Height=96
+int TabOrder=8
+boolean Visible=false
+int TextSize=-11
+string FaceName="Microsoft YaHei UI"
+string Text="关闭"
+end type
+
+event clicked;
+Close(Parent)
+end event
