@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>财务报表 · CashTrak</title>
+  <link rel="stylesheet" href="/cashtrak.css?v=reports">
+  <script type="module" src="/reports.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="logo" aria-hidden="true">▥</span> CashTrak</div>
+      <nav aria-label="页面导航"><a href="/">账户总览</a><a href="/transactions.html">账户流水</a><a href="/transactions.html?view=history">历史记录</a><a id="nav-budget" href="/planning.html">支出预算</a><a id="nav-recurring" href="/planning.html?view=recurring">周期交易</a><a id="nav-codes" href="/planning.html?view=codes">分类代码</a><a href="/reports.html" aria-current="page">财务报表</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="reports-nav" aria-label="报表类型">
+      <a href="/reports.html" id="expenses">月度收支</a>
+      <a href="/reports.html?view=compare" id="compare">预算与实际支出</a>
+      <a href="/reports.html?view=tax" id="tax">税务抵扣</a>
+    </nav>
+    <div class="page-heading">
+      <div><h1 id="title">财务报表</h1><p id="status" role="status">正在加载…</p></div>
+      <button id="refresh" class="refresh" disabled>刷新数据</button>
+    </div>
+    <section id="summary" class="summary" aria-label="报表汇总"></section>
+    <section class="list">
+      <header class="list-heading">
+        <div><h2 id="heading">月度明细</h2><p id="results" role="status"></p></div>
+        <div class="filters">
+          <label>年度<select id="year" disabled></select></label>
+          <label>分类<select id="category" disabled></select></label>
+          <label>汇总方式<select id="group" disabled>
+            <option value="month">按月份</option>
+            <option value="category">按分类</option>
+          </select></label>
+        </div>
+      </header>
+      <div class="table-scroll">
+        <table class="report-table">
+          <thead><tr id="columns"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

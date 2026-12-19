@@ -178,6 +178,47 @@ app.MapGet("/api/codes/{category}", (string category, HttpContext http) =>
     }).ToArray());
 });
 
+app.MapGet("/api/reports/expenses", (HttpContext http) =>
+{
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var expenses = new DataStore<D_Report_Expenses>(context);
+    expenses.Retrieve();
+    return expenses.Where(row => row.Posting_Date.HasValue)
+        .GroupBy(row => new
+        {
+            year = row.Posting_Date!.Value.Year,
+            month = row.Posting_Date!.Value.Month,
+            category = row.Exp_Category1.Trim()
+        })
+        .Select(group => new
+        {
+            group.Key.year, group.Key.month, group.Key.category,
+            amount = group.Sum(row => row.Exp_Amount ?? 0)
+        }).ToArray();
+});
+
+app.MapGet("/api/reports/deductions", (HttpContext http) =>
+{
+    http.Response.Headers.CacheControl = "no-store";
+    using var context = new PostgreSqlDataContext(dataOptions);
+    var deductions = new DataStore<D_Tax_Deductions>(context);
+    // sel_year is a PB display filter only. The browser filters the grouped years.
+    deductions.Retrieve(0d);
+    return deductions.Where(row => row.Check_Detail_Posting_Date.HasValue)
+        .GroupBy(row => new
+        {
+            year = row.Check_Detail_Posting_Date!.Value.Year,
+            month = row.Check_Detail_Posting_Date!.Value.Month,
+            category = row.Check_Codes_Code_Display.Trim()
+        })
+        .Select(group => new
+        {
+            group.Key.year, group.Key.month, group.Key.category,
+            amount = group.Sum(row => row.Check_Detail_Exp_Amount ?? 0)
+        }).ToArray();
+});
+
 app.Run();
 
 static string ReadDotEnvConnectionString(string contentRoot)

@@ -39,3 +39,11 @@ dotnet run --project .\CashTrak.Accounts.Api.csproj
 | [分类代码](http://127.0.0.1:8766/planning.html?view=codes) | /api/codes/{category} | d_code_table_maint |
 
 类别参数支持 EXP1、EXP2、NAME。预算和周期交易使用前两类解析支出分类。数据库账号还需要对 check_history、check_budget、check_recurring 的读取权限。
+
+## 财务报表
+
+- [月度收支](http://127.0.0.1:8766/reports.html) 按 d_expenses_by_month 的口径合并当前及历史数据，排除 X。A 类收入按相反符号展示，结余为收入减支出。
+- [预算与实际支出](http://127.0.0.1:8766/reports.html?view=compare) 按 d_expense_vs_budget 的口径排除实际流水中的 X 和 A，差额为预算减支出。优先选择同时有预算与实际支出的最近年度。
+- [税务抵扣](http://127.0.0.1:8766/reports.html?view=tax) 使用 d_tax_deductions，保留原查询的 UNION 逻辑。原来的年度显示筛选由网页完成。
+
+GET /api/reports/expenses 和 /api/reports/deductions 仅返回按年、月和分类汇总的金额。前两张报表使用已有的代码及预算接口。旧交叉表的 number(*)、month() 和 year() 由 DataWindows/d_report_expenses.srd 的 UNION ALL 和服务端分组替代。该文件为实验目录单独适配的 PB 数据源。两个新增模型均通过 Appeon .NET DataStore 转换生成。
